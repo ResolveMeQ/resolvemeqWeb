@@ -1,58 +1,67 @@
 import { PageSeo } from "../seo/PageSeo";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
+import Photo from "../components/home/Photo";
+import MspHub from "../components/home/MspHub";
+
+const POINTS = [
+  {
+    title: "Multi-client workspaces",
+    text: "Work across client workspaces from one MSP desk. Each client's policy decides what can run.",
+  },
+  {
+    title: "ConnectWise Manage sync",
+    text: "Sync with the PSA your technicians already use. Autotask, HaloPSA and NinjaOne are labelled coming.",
+  },
+  {
+    title: "Escalation with context",
+    text: "When policy stops the agent, the handoff carries the job so a person can continue it.",
+  },
+];
 
 export default function ForMsps() {
   return (
     <main>
       <PageSeo
         title="For MSPs — ResolveMeQ"
-        description="ResolveMeQ for managed service providers: multi-client workspaces, PSA sync, earned autonomy, and verified closes."
+        description="Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context."
         path="/for-msps"
       />
       <Container className="py-16 lg:py-20">
         <p className="type-eyebrow mb-3">For MSPs</p>
-        <h1 className="type-page-title max-w-3xl">
-          Built for owners, service delivery managers, and service desk leads
-        </h1>
+        <h1 className="type-page-title max-w-3xl">Multi-client workspaces for MSP desks.</h1>
         <p className="type-lede mt-5 max-w-2xl">
-          You already measure tickets per technician, after-hours coverage, and messy client
-          onboarding. ResolveMeQ sits in that world. It is not a generic SME helpdesk skin.
+          Built for owners, service delivery managers, and service desk leads. After-hours identity tickets are the work it takes first.
         </p>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-3">
-          {[
-            {
-              title: "Multi-client isolation",
-              text: "Parent MSP workspace with isolated client data, policies, and ledgers.",
-            },
-            {
-              title: "PSA-aware operations",
-              text: "ConnectWise Manage sync today. Keep the system of record your techs live in.",
-            },
-            {
-              title: "Client-by-client dials",
-              text: "Conservative clients stay supervised. Mature runbooks can earn autonomy per action.",
-            },
-          ].map((card) => (
-            <article key={card.title} className="panel p-6">
-              <h2 className="text-lg font-semibold text-ink">{card.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{card.text}</p>
-            </article>
-          ))}
+        <div className="relative mt-14">
+          <div className="overflow-hidden rounded-2xl lg:mr-[22%]">
+            <Photo
+              name="msp-lead"
+              alt="IT lead and colleague reviewing a screen in a small MSP office (illustrative)"
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              className="aspect-[4/3] w-full object-cover object-[25%_50%] lg:aspect-[16/10]"
+            />
+          </div>
+          <div className="relative z-10 -mt-24 px-3 sm:ml-auto sm:max-w-[440px] sm:px-0 lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:w-[440px] lg:-translate-y-1/2" data-mock>
+            <MspHub />
+          </div>
         </div>
 
-        <section className="mt-16 max-w-3xl">
-          <h2 className="font-display text-2xl text-ink">Vocabulary we respect</h2>
-          <p className="type-body mt-4">
-            L1 identity work, PSA boards, RMM adjacent alerts, escalation with SLA, and client
-            onboarding. We use those words because that is the job. We do not pretend we replace your
-            entire NOC on day one.
-          </p>
-        </section>
+        <ol className="mt-16 divide-y divide-line border-y border-line lg:mt-20">
+          {POINTS.map((point, i) => (
+            <li key={point.title} className="grid gap-2 py-6 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <span className="font-mono text-[13px] text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h2 className="text-[18px] font-semibold text-ink">{point.title}</h2>
+                <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-muted">{point.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Button to="/pilot">Request a free ticket replay</Button>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button to="/pilot">Run a free replay on your tickets</Button>
           <Button to="/pricing" variant="secondary">
             Pilot pricing
           </Button>

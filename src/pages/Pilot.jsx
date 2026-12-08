@@ -43,29 +43,35 @@ export default function Pilot() {
     <main>
       <PageSeo
         title="Pilot request — ResolveMeQ"
-        description="Request a free ResolveMeQ ticket replay for your MSP. No invented metrics. Clear report back."
+        description="Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report."
         path="/pilot"
       />
       <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-5">
           <p className="type-eyebrow mb-3">Pilot</p>
-          <h1 className="type-page-title">Run a free replay on your tickets</h1>
+          <h1 className="type-page-title">Run a free replay on your tickets.</h1>
           <p className="type-lede mt-5">
-            Tell us who you are and how to reach you. We will follow up about a historical ticket
-            slice and return a simulation report.
+            Send a work email. We follow up about a historical ticket slice and return a report.
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-muted">
-            <li>No production write access required for the replay</li>
-            <li>Supervised dials discussed before any live autonomy</li>
-            <li>Or email info@resolvemeq.net directly</li>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            <li className="py-4 text-[16px] leading-relaxed text-ink">No production changes for the replay.</li>
+            <li className="py-4 text-[16px] leading-relaxed text-ink">Supervised dials before any live autonomy.</li>
+            <li className="py-4 text-[16px] leading-relaxed text-ink">
+              Or write to{" "}
+              <a className="text-brand hover:underline" href="mailto:info@resolvemeq.net">
+                info@resolvemeq.net
+              </a>
+              .
+            </li>
           </ul>
         </div>
 
-        <div className="panel lg:col-span-6 lg:col-start-7 p-6 sm:p-8">
+        <div className="rounded-2xl bg-[#E6EAF0] p-5 sm:p-8 lg:col-span-6 lg:col-start-7">
+          <div className="ui-card p-6 sm:p-8">
           {status === "success" ? (
             <div role="status">
               <h2 className="font-display text-2xl text-ink">Request received</h2>
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 We will reply at the email you provided. If you do not hear back within two business
                 days, write to info@resolvemeq.net.
               </p>
@@ -111,7 +117,7 @@ export default function Pilot() {
                 <textarea
                   id="pilot-message"
                   rows={4}
-                  className="input-field"
+                  className="input-field h-auto py-3"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="PSA, identity stack, ticket volume band"
@@ -137,6 +143,7 @@ export default function Pilot() {
               </button>
             </form>
           )}
+          </div>
         </div>
       </Container>
     </main>

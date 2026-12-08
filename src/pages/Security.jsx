@@ -1,39 +1,32 @@
 import { PageSeo } from "../seo/PageSeo";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
+import TrustDial from "../components/home/TrustDial";
 
 const CLAIMS = [
   {
-    title: "Recommend vs authorize",
-    text: "The agent can recommend. Execution only happens through the policy gate for that client and action type.",
+    title: "Recommend, then authorize",
+    text: "The agent can recommend. Only actions the client's policy allows execute.",
   },
   {
-    title: "Default supervised",
-    text: "New clients and sensitive actions should start supervised. Autonomy is earned, not assumed.",
+    title: "You set the dial",
+    text: "Each client and action type is off, supervised, or autonomous. Supervised means a technician approves first.",
   },
   {
-    title: "Kill switch",
-    text: "Set a client or action dial to Off. Autonomous execution stops for that scope.",
+    title: "Off means it stops",
+    text: "Set the client or action dial to Off. Nothing runs for that action until you change it back.",
   },
   {
-    title: "Demotion on failure",
-    text: "Elevated post-check failures can demote autonomy so the system does not keep digging.",
-  },
-  {
-    title: "Encrypted connector credentials",
-    text: "Directory and PSA credentials are stored for connector use. Ask during pilot for storage and region details.",
-  },
-  {
-    title: "Append-only ledger",
-    text: "Resolution events are written for audit. The marketing site does not claim SOC 2 or ISO certification.",
+    title: "Proof, then the ledger",
+    text: "The fix is checked. A reply is a confirmation. Silence after the verification window is counted separately, and the ledger records which one happened.",
   },
 ];
 
 const NOT_YET = [
   "SOC 2 Type II or ISO 27001 certification",
-  "Guaranteed uptime percentages",
-  "Encryption-at-rest attestations beyond what your deployment and our ops confirm in writing",
-  "24/7 staffed human support as a marketed SLA",
+  "Guaranteed uptime",
+  "Encryption-at-rest claims",
+  "A staffed support SLA",
 ];
 
 export default function Security() {
@@ -41,56 +34,56 @@ export default function Security() {
     <main>
       <PageSeo
         title="Security and trust — ResolveMeQ"
-        description="How ResolveMeQ separates recommendation from authorization, defaults to supervised mode, and logs verified resolutions."
+        description="Identity is verified first. The client's policy decides what can run. The ledger records the result."
         path="/security"
       />
-      <Container className="py-16 lg:py-20">
-        <p className="type-eyebrow mb-3">Security and trust</p>
-        <h1 className="type-page-title max-w-3xl">
-          The system that authorizes is not the model that suggests
-        </h1>
-        <p className="type-lede mt-5 max-w-2xl">
-          Trust is a control plane: identity, policy dials, post-checks, and an append-only ledger.
-          Plain language below. No compliance theater.
-        </p>
-
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {CLAIMS.map((item) => (
-            <article key={item.title} className="panel p-6">
-              <h2 className="text-lg font-semibold text-ink">{item.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <section className="panel mt-14 p-6 sm:p-8">
-          <h2 className="font-display text-2xl text-ink">How to turn autonomy off instantly</h2>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
-            <li>Open the client workspace policy controls.</li>
-            <li>Set the relevant action dial to Off, or disable autonomy for the whole client.</li>
-            <li>In-flight supervised approvals can be denied. Autonomous execution for that scope stops taking new work.</li>
-            <li>Confirm in the ledger that subsequent jobs show policy = off or escalated.</li>
-          </ol>
-          <p className="mt-4 text-sm text-muted">
-            Exact UI labels may evolve. The control is the dial, not a hidden prompt setting.
+      <section className="border-b border-line">
+        <Container className="py-16 lg:py-20">
+          <p className="type-eyebrow mb-3">Security and trust</p>
+          <h1 className="type-page-title max-w-3xl">You decide how much it can do.</h1>
+          <p className="type-lede mt-5 max-w-2xl">
+            Verify the person. Honor the dial. Prove the fix. Write the ledger.
           </p>
-        </section>
+        </Container>
+      </section>
 
-        <section className="mt-14">
-          <h2 className="font-display text-2xl text-ink">What we do not claim yet</h2>
-          <ul className="mt-4 space-y-2">
+      <section className="dark bg-surface-dark text-on-dark">
+        <Container className="grid items-center gap-14 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
+          <ol className="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
+            {CLAIMS.map((item, i) => (
+              <li key={item.title} className="py-5">
+                <p className="font-mono text-[12px] text-cobalt-soft">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="mt-2 text-[18px] font-semibold text-[#F4F5F7]">{item.title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#AEB6C2]">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="lg:col-span-7 lg:pb-16">
+            <TrustDial />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-line">
+        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-20">
+          <div className="lg:col-span-5">
+            <h2 className="type-section">What we do not claim</h2>
+            <p className="type-lede mt-5">
+              Directory credentials are stored for connector use. Ask about region and retention during a pilot.
+            </p>
+            <Button to="/pilot" className="mt-8">
+              Run a free replay on your tickets
+            </Button>
+          </div>
+          <ul className="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7">
             {NOT_YET.map((item) => (
-              <li key={item} className="text-sm text-muted">
+              <li key={item} className="py-4 text-[17px] text-ink">
                 {item}
               </li>
             ))}
           </ul>
-        </section>
-
-        <div className="mt-12">
-          <Button to="/pilot">Talk through security on a pilot</Button>
-        </div>
-      </Container>
+        </Container>
+      </section>
     </main>
   );
 }

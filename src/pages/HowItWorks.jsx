@@ -1,34 +1,16 @@
 import { PageSeo } from "../seo/PageSeo";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
-import HeroDemo from "../components/home/HeroDemo";
+import { StackedBeats } from "../components/home/JobSequence";
 
-const PHASES = [
-  {
-    title: "Intake",
-    items: [
-      "Tickets arrive from Slack, Microsoft Teams, email, web, or API.",
-      "ResolveMeQ normalizes the request into a structured job.",
-      "PSA sync can keep ConnectWise Manage in the loop.",
-    ],
-  },
-  {
-    title: "Trust checks",
-    items: [
-      "Identity is verified in Okta, Google Workspace, or Microsoft 365 before directory actions.",
-      "The action policy dial for that client is evaluated: off, supervised, or autonomous.",
-      "Supervised jobs wait for an allowed path. Off jobs stop.",
-    ],
-  },
-  {
-    title: "Execution and proof",
-    items: [
-      "Allowed actions run against the directory or workflow step.",
-      "Post-checks confirm state. User confirmation is preferred when the policy requires it.",
-      "Confirmation by silence is tracked separately from explicit confirmation.",
-      "The resolution ledger appends the evidence trail.",
-    ],
-  },
+const STEPS = [
+  "A request arrives from Slack, Teams, email, web or API.",
+  "It becomes a structured job. ConnectWise Manage can stay in sync.",
+  "Identity is verified before anything runs, against Okta, Google Workspace or Microsoft 365.",
+  "The client's policy decides: off, supervised or autonomous. Supervised waits for a technician.",
+  "Only allowed actions execute.",
+  "The fix is checked. A reply is a confirmation. Silence after the verification window is counted separately.",
+  "The ledger records it.",
 ];
 
 export default function HowItWorks() {
@@ -36,38 +18,33 @@ export default function HowItWorks() {
     <main>
       <PageSeo
         title="How it works — ResolveMeQ"
-        description="How ResolveMeQ runs an MSP identity job: request, verify, authorize, act, confirm, and log."
+        description="How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger."
         path="/how-it-works"
       />
       <Container className="py-16 lg:py-20">
         <p className="type-eyebrow mb-3">How it works</p>
-        <h1 className="type-page-title max-w-3xl">
-          From Slack ask to ledger line, with identity and policy in the middle
-        </h1>
+        <h1 className="type-page-title max-w-3xl">One path. The dial changes who approves, not the sequence.</h1>
         <p className="type-lede mt-5 max-w-2xl">
-          The product is not a chatbot bolted onto your queue. It is a technician path with gates.
+          Same sequence under every dial setting. The check and the ledger line are listed separately.
         </p>
-        <div className="mt-12">
-          <HeroDemo />
-        </div>
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {PHASES.map((phase) => (
-            <section key={phase.title} className="panel p-6">
-              <h2 className="font-display text-2xl text-ink">{phase.title}</h2>
-              <ul className="mt-4 space-y-3">
-                {phase.items.map((item) => (
-                  <li key={item} className="text-sm leading-relaxed text-muted">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <ol className="mt-12 max-w-3xl divide-y divide-line border-y border-line">
+          {STEPS.map((step, i) => (
+            <li key={step} className="flex gap-4 py-4 text-[17px] leading-snug text-ink">
+              <span className="pt-0.5 font-mono text-[13px] text-brand">{String(i + 1).padStart(2, "0")}</span>
+              {step}
+            </li>
           ))}
+        </ol>
+        <div className="mt-16">
+          <StackedBeats numbered={false} />
         </div>
+        <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
+          Sample data. This example ends in a user confirmation. Silence is counted separately.
+        </p>
         <div className="mt-12 flex flex-wrap gap-3">
           <Button to="/pilot">Run a free replay on your tickets</Button>
           <Button to="/security" variant="secondary">
-            Security model
+            Security and trust
           </Button>
         </div>
       </Container>

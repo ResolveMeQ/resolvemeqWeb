@@ -15,7 +15,7 @@
   var BASE = "ResolveMeQ";
   var DEFAULT_TITLE = "ResolveMeQ — Autonomous IT technician for MSPs";
   var DEFAULT_DESC =
-    "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the result, and logs everything.";
+    "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the fix, and records it in a ledger.";
 
   var BLOG_H1_BY_SLUG = {
     "how-ai-transforms-it-support": "How AI Is Transforming IT Support in 2025",
@@ -33,12 +33,12 @@
     },
     "/how-it-works": {
       title: "How it works — " + BASE,
-      desc: "How ResolveMeQ runs an MSP identity job: request, verify, authorize, act, confirm, and log.",
+      desc: "How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger.",
       h1: "How ResolveMeQ works",
     },
     "/security": {
       title: "Security and trust — " + BASE,
-      desc: "How ResolveMeQ separates recommendation from authorization, defaults to supervised mode, and logs verified resolutions.",
+      desc: "Identity is verified first. The client's policy decides what can run. The ledger records the result.",
       h1: "Security and trust",
     },
     "/integrations": {
@@ -48,7 +48,7 @@
     },
     "/for-msps": {
       title: "For MSPs — " + BASE,
-      desc: "ResolveMeQ for managed service providers: multi-client workspaces, PSA sync, earned autonomy, and verified closes.",
+      desc: "Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context.",
       h1: "For MSPs",
     },
     "/pricing": {
@@ -58,12 +58,12 @@
     },
     "/pilot": {
       title: "Pilot request — " + BASE,
-      desc: "Request a free ResolveMeQ ticket replay for your MSP.",
+      desc: "Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report.",
       h1: "Pilot request",
     },
     "/about": {
       title: "About — " + BASE,
-      desc: "ResolveMeQ builds an autonomous IT technician for MSPs.",
+      desc: "An early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result.",
       h1: "About ResolveMeQ",
     },
     "/blog": {

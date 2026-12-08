@@ -2,7 +2,10 @@ import { Link } from "react-router-dom";
 
 const variants = {
   primary: "btn-primary",
+  accent: "btn-accent",
   secondary: "btn-secondary",
+  onDark: "btn-on-dark",
+  ink: "btn-ink",
   ghost: "btn-ghost",
 };
 

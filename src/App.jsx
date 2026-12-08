@@ -1,23 +1,25 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "./context/ThemeContext";
 import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
-import HowItWorks from "./pages/HowItWorks";
-import Security from "./pages/Security";
-import Integrations from "./pages/Integrations";
-import ForMsps from "./pages/ForMsps";
-import Pricing from "./pages/Pricing";
-import Pilot from "./pages/Pilot";
-import About from "./pages/About";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Docs from "./pages/Docs";
-import DocsArticle from "./pages/DocsArticle";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
-import CookiePolicy from "./pages/CookiePolicy";
-import NotFound from "./pages/NotFound";
+
+const HowItWorks = lazy(() => import("./pages/HowItWorks"));
+const Security = lazy(() => import("./pages/Security"));
+const Integrations = lazy(() => import("./pages/Integrations"));
+const ForMsps = lazy(() => import("./pages/ForMsps"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Pilot = lazy(() => import("./pages/Pilot"));
+const About = lazy(() => import("./pages/About"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Docs = lazy(() => import("./pages/Docs"));
+const DocsArticle = lazy(() => import("./pages/DocsArticle"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   return (

@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ResolveMeQ">
-  <circle cx="30" cy="30" r="18" stroke="#0B5C48" stroke-width="6"/>
-  <path d="M42 42 L54 54" stroke="#0B5C48" stroke-width="6" stroke-linecap="round"/>
-  <path d="M22 30h16" stroke="#0B5C48" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ResolveMeQ"><path fill-rule="evenodd" d="M11 9H53A8 8 0 0 1 61 17V25.5A6.5 6.5 0 0 0 61 38.5V47A8 8 0 0 1 53 55H11A8 8 0 0 1 3 47V38.5A6.5 6.5 0 0 0 3 25.5V17A8 8 0 0 1 11 9ZM22.51 29.99L28 35.49L41.49 21.99A4.25 4.25 0 0 1 47.51 28.01L31.01 44.51A4.25 4.25 0 0 1 24.99 44.51L16.49 36.01A4.25 4.25 0 0 1 22.51 29.99Z" fill="#0C0F14"/></svg>

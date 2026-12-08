@@ -4,7 +4,7 @@ export const DEFAULT_TITLE =
   "ResolveMeQ — Autonomous IT technician for MSPs";
 
 export const DEFAULT_DESCRIPTION =
-  "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the result, and logs everything.";
+  "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, and records the result in a ledger.";
 
 export const DEFAULT_OG_TITLE = DEFAULT_TITLE;
 

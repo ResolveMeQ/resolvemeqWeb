@@ -1,6 +1,7 @@
 import { PageSeo } from "../seo/PageSeo";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
+import { BrandTitle } from "../components/brand/BrandMark";
 
 const GROUPS = [
   {
@@ -57,17 +58,17 @@ export default function Integrations() {
                 {group.items.map((item) => (
                   <li key={item.name} className="panel flex items-start justify-between gap-3 p-5">
                     <div>
-                      <p className="font-semibold text-ink">{item.name}</p>
+                      <p className="font-semibold text-ink">
+                        <BrandTitle name={item.name} />
+                      </p>
                       <p className="mt-1 text-sm text-muted">{item.note}</p>
                     </div>
-                    <span
-                      className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-                        item.status === "live"
-                          ? "bg-success/10 text-success"
-                          : "bg-warning/10 text-warning"
-                      }`}
-                    >
-                      {item.status}
+                    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${item.status === "live" ? "bg-success" : "border border-muted"}`}
+                        aria-hidden
+                      />
+                      {item.status === "live" ? "Live" : "Coming"}
                     </span>
                   </li>
                 ))}

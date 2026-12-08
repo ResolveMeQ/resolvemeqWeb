@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { Suspense, useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -41,8 +41,10 @@ export default function Layout() {
   return (
     <>
       <Header />
-      <div className="min-w-0 overflow-x-hidden pt-[4.25rem]">
-        <Outlet />
+      <div className="min-w-0 overflow-x-clip pt-[4.25rem]">
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </div>
       <Footer />
       <CookieConsentBanner />

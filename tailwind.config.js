@@ -1,54 +1,66 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   darkMode: "class",
   theme: {
     extend: {
       fontFamily: {
-        display: ["Newsreader", "Georgia", "serif"],
-        sans: ["IBM Plex Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        paper: "#F7F6F2",
-        ink: "#0B1220",
-        muted: "#5C6570",
-        line: "#D9D6CF",
-        brand: {
-          DEFAULT: "#0B5C48",
-          fg: "#E7F3EE",
-          soft: "#3D9B7F",
+        paper: v("paper"),
+        surface: {
+          DEFAULT: v("surface"),
+          dark: v("surface-dark"),
         },
-        // Compat alias for restyled legacy pages
-        primary: {
-          400: "#3D9B7F",
-          500: "#0B5C48",
-          600: "#0B5C48",
-          700: "#094A3A",
+        ink: v("ink"),
+        muted: v("muted"),
+        line: v("line"),
+        brand: {
+          DEFAULT: v("brand"),
+          fg: v("brand-fg"),
+          soft: v("brand-soft"),
+        },
+        cobalt: {
+          DEFAULT: "#1F4BFF",
+          hover: "#1A3FD9",
+          soft: "#6B8AFF",
+          tint: "#E8EDFF",
         },
         accent: {
-          DEFAULT: "#9A3412",
+          DEFAULT: "#FF5A1F",
+          hover: "#E84E15",
         },
-        success: "#1B7A4E",
-        warning: "#9A6700",
-        danger: "#B42318",
-        surface: {
-          dark: "#0B1220",
+        "on-dark": v("on-dark"),
+        // Compat alias for legacy pages
+        primary: {
+          400: "#6B8AFF",
+          500: "#1F4BFF",
+          600: "#1F4BFF",
+          700: "#1A3FD9",
         },
+        success: v("success"),
+        warning: v("warning"),
+        danger: v("danger"),
       },
-
       boxShadow: {
-        panel: "0 1px 0 rgba(11,18,32,0.06), 0 12px 32px -16px rgba(11,18,32,0.18)",
+        panel: "0 1px 0 rgba(12,15,20,0.04), 0 12px 32px -18px rgba(12,15,20,0.22)",
+        float: "0 1px 0 rgba(12,15,20,0.04), 0 28px 64px -16px rgba(12,15,20,0.32)",
       },
       borderRadius: {
         sm: "6px",
         DEFAULT: "8px",
         md: "8px",
         lg: "10px",
-        xl: "12px",
+        xl: "14px",
+        "2xl": "20px",
       },
       maxWidth: {
-        content: "72rem",
+        content: "84rem",
       },
     },
   },

@@ -1,70 +1,47 @@
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import { PageSeo } from "../seo/PageSeo";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "../seo/siteDefaults";
 import Container from "../components/ui/Container";
 import Button from "../components/ui/Button";
-import HeroDemo from "../components/home/HeroDemo";
+import Photo from "../components/home/Photo";
+import HeroStage from "../components/home/HeroStage";
+import JobSequence from "../components/home/JobSequence";
+import TrustDial from "../components/home/TrustDial";
+import MspHub from "../components/home/MspHub";
+import ReplayReport from "../components/home/ReplayReport";
 import { trackEvent } from "../utils/analytics";
-
-const JOB_STEPS = [
-  { title: "Request", text: "Ticket arrives from Slack, Teams, email, web, or API." },
-  { title: "Identify", text: "Normalize the ask into a structured job the system can reason about." },
-  { title: "Verify", text: "Match the person in your directory before any directory action." },
-  { title: "Authorize", text: "Check the client policy dial: off, supervised, or autonomous." },
-  { title: "Act", text: "Execute only what policy allows against the connected directory or workflow." },
-  { title: "Confirm", text: "Post-check the directory state. Prefer explicit user confirmation when required." },
-  { title: "Log", text: "Append an immutable resolution event with evidence and outcome." },
-];
-
-const TRUST = [
-  {
-    title: "Identity before action",
-    text: "Directory actions do not run until the requester is verified against Okta, Google Workspace, or Microsoft 365.",
-  },
-  {
-    title: "Earned autonomy",
-    text: "Each client and action type has a dial: off, supervised, or autonomous. You move the dial. Failure rates can demote autonomy.",
-  },
-  {
-    title: "Verified resolutions",
-    text: "Closes require confirmation. Explicit user confirmation and confirmation-by-silence are reported separately.",
-  },
-  {
-    title: "Append-only ledger",
-    text: "Every decision, action, and post-check lands in a resolution ledger your MSP can audit.",
-  },
-];
+import { BrandTitle } from "../components/brand/BrandMark";
 
 const INTEGRATIONS = [
-  { name: "Slack", status: "live" },
-  { name: "Microsoft Teams", status: "live" },
-  { name: "Okta", status: "live" },
-  { name: "Google Workspace", status: "live" },
-  { name: "Microsoft 365", status: "live" },
-  { name: "ConnectWise Manage", status: "live" },
-  { name: "Jira", status: "live" },
-  { name: "Autotask", status: "coming" },
-  { name: "HaloPSA", status: "coming" },
-  { name: "NinjaOne", status: "coming" },
+  { name: "Slack", live: true },
+  { name: "Microsoft Teams", live: true },
+  { name: "Okta", live: true },
+  { name: "Google Workspace", live: true },
+  { name: "Microsoft 365", live: true },
+  { name: "ConnectWise Manage", live: true },
+  { name: "Jira", live: true },
+  { name: "Autotask", live: false },
+  { name: "HaloPSA", live: false },
+  { name: "NinjaOne", live: false },
 ];
 
 const FAQ = [
   {
     q: "What will ResolveMeQ not do automatically?",
-    a: "Anything outside the action policy for that client. Off means no execution. Supervised means a human gate. Broad destructive changes stay human-owned.",
+    a: "Anything outside the action policy for that client. Off means no execution. Supervised means a technician approves first. Broad destructive changes stay with your team.",
   },
   {
     q: "What still needs human approval?",
-    a: "Depends on the dial you set per action type. MFA resets, unlocks, and onboarding steps can move from supervised to autonomous as you gain confidence.",
+    a: "That depends on the dial you set per client and action type. MFA resets, unlocks and onboarding steps can move from supervised to autonomous when you choose.",
   },
   {
     q: "Where does data live?",
-    a: "Tickets, policies, and the resolution ledger live in your ResolveMeQ workspace. Directory credentials are stored for connector use. Ask us about region and retention during a pilot.",
+    a: "Tickets, policies and the resolution ledger live in your ResolveMeQ workspace. Directory credentials are stored for connector use. Ask us about region and retention during a pilot.",
   },
   {
     q: "How do I turn autonomy off?",
-    a: "Set the client or action dial to Off. Kill switches and demotion on elevated failure rates are part of the trust model. Details are on the Security page.",
+    a: "Set the client or action dial to Off. Nothing runs for that action until you change it back.",
   },
 ];
 
@@ -74,23 +51,15 @@ export default function Home() {
       <PageSeo title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} path="/" />
 
       {/* 1. Hero */}
-      <section className="border-b border-line">
-        <Container className="grid items-center gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <div className="lg:col-span-5">
-            <p className="type-eyebrow mb-4">For managed service providers</p>
-            <h1 className="type-display">
-              An autonomous IT technician for MSPs. It does the work, proves it worked, and logs
-              everything.
-            </h1>
-            <p className="type-lede mt-6 max-w-xl">
-              Password resets, MFA resets, account unlocks, onboarding and offboarding. Identity
-              checked first. Autonomy earned per client. Every resolution verified.
+      <section className="overflow-hidden border-b border-line">
+        <Container className="grid gap-10 pb-0 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-8 lg:pb-20 lg:pt-16">
+          <div>
+            <h1 className="type-display max-w-[9.5em]">An autonomous IT technician for MSPs.</h1>
+            <p className="type-lede mt-6 max-w-[28em]">
+              It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button
-                to="/pilot"
-                onClick={() => trackEvent("cta_pilot", { placement: "hero" })}
-              >
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button to="/pilot" onClick={() => trackEvent("cta_pilot", { placement: "hero" })}>
                 Run a free replay on your tickets
                 <FiArrowRight className="h-4 w-4" aria-hidden />
               </Button>
@@ -99,202 +68,111 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="lg:col-span-7">
-            <HeroDemo />
+          <div>
+            <HeroStage />
           </div>
         </Container>
+        <div className="h-16 lg:hidden" aria-hidden />
       </section>
 
       {/* 2. Problem */}
-      <section className="border-b border-line bg-white/40 dark:bg-white/[0.02]">
-        <Container className="grid gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="type-eyebrow mb-3">The L1 grind</p>
-            <h2 className="type-section">Routine identity tickets still burn technician time</h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="type-lede">
-              After-hours unlocks. MFA loops. New-hire account setup. The work is repetitive, policy
-              sensitive, and easy to get wrong when a human is tired. ResolveMeQ takes the jobs your
-              dial allows, verifies the person, and leaves an audit trail your clients can trust.
-            </p>
-            <p className="type-body mt-4">
-              No invented savings percentages. No fake customer counts. If a replay on your tickets
-              does not show clear handleable volume, you should not buy.
-            </p>
+      <section className="border-b border-line py-16 sm:py-24">
+        <Container>
+          <div className="relative mx-auto max-w-[1280px]">
+            <div className="overflow-hidden rounded-2xl">
+              <Photo
+                name="locked-out"
+                alt="Employee at a kitchen table waiting on a phone verification code (illustrative)"
+                sizes="(min-width: 1360px) 1280px, 100vw"
+                className="aspect-[4/3] w-full object-cover object-[30%_50%] sm:aspect-[16/9]"
+              />
+            </div>
+            <div className="relative -mt-20 ml-auto mr-4 max-w-[30rem] rounded-2xl bg-[#0C0F14] p-6 sm:absolute sm:bottom-8 sm:right-8 sm:mr-0 sm:mt-0 sm:p-8 lg:bottom-12 lg:right-12">
+              <h2 className="font-display text-[30px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#F4F5F7] sm:text-[40px] lg:text-[48px]">
+                After-hours identity tickets still own the queue.
+              </h2>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* 3. How a job runs */}
-      <section className="border-b border-line">
-        <Container className="py-20">
-          <div className="max-w-2xl">
-            <p className="type-eyebrow mb-3">Job path</p>
-            <h2 className="type-section">How a job runs</h2>
-            <p className="type-lede mt-4">
-              One path from request to ledger. Same sequence whether the dial is supervised or
-              autonomous.
-            </p>
-          </div>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {JOB_STEPS.map((step, i) => (
-              <li key={step.title} className="panel p-5">
-                <span className="font-mono text-xs text-brand">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 font-sans text-base font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-8">
-            <Link to="/how-it-works" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
-              Full walkthrough
-              <FiArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <JobSequence />
 
-      {/* 4. Trust layer */}
-      <section className="border-b border-line bg-surface-dark text-on-dark">
-        <Container className="py-20">
-          <div className="max-w-2xl">
-            <p className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-soft">
-              Trust layer
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-on-dark">
-              Trust is the product
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/65">
-              The model is simple. Verify who is asking. Honor the autonomy dial. Confirm the
-              result. Write the ledger.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {TRUST.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-6"
-              >
-                <h3 className="font-sans text-lg font-semibold text-on-dark">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/65">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10">
-            <Button to="/security" variant="secondary" className="border-white/20 bg-transparent text-on-dark hover:bg-white/5">
-              Security and trust
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      {/* Autonomy dial sample */}
-      <section className="border-b border-line">
-        <Container className="grid items-center gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="type-eyebrow mb-3">Earned autonomy</p>
-            <h2 className="type-section">A dial per client and action type</h2>
-            <p className="type-lede mt-4">
-              Start supervised. Promote actions that stay clean. Demote when post-checks fail. You
-              stay in control of what the technician is allowed to finish alone.
-            </p>
-          </div>
-          <div className="panel lg:col-span-7 p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h3 className="font-sans text-sm font-semibold text-ink">Client workspace · Acme Retail</h3>
-              <span className="sample-badge">Sample data</span>
+      {/* 4. Trust */}
+      <section className="dark bg-surface-dark text-on-dark">
+        <Container className="py-20 sm:py-28">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <h2 className="type-section text-[#F4F5F7]">You decide how much it can do.</h2>
+              <p className="mt-5 max-w-md text-[19px] leading-[1.45] text-[#AEB6C2]">
+                Verify the person. Honor the dial. Prove the fix. Write the ledger.
+              </p>
+              <Link to="/security" className="link-arrow mt-8 text-cobalt-soft">
+                Security and trust
+                <FiArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
-            <ul className="divide-y divide-line">
-              {[
-                { action: "password.reset", mode: "Autonomous", note: "92 handled / 0 demotions" },
-                { action: "mfa.reset", mode: "Supervised", note: "41 handled / 2 human denies" },
-                { action: "account.unlock", mode: "Autonomous", note: "67 handled / 0 demotions" },
-                { action: "offboarding.revoke", mode: "Off", note: "Human only" },
-              ].map((row) => (
-                <li key={row.action} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="font-mono text-sm text-ink">{row.action}</span>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs text-muted">{row.note}</span>
-                    <span className="rounded-md border border-line px-2 py-1 text-xs font-semibold text-ink">
-                      {row.mode}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="lg:col-span-7">
+              <TrustDial />
+            </div>
           </div>
         </Container>
       </section>
 
       {/* 5. MSP operations */}
-      <section className="border-b border-line bg-white/40 dark:bg-white/[0.02]">
-        <Container className="py-20">
-          <div className="max-w-2xl">
-            <p className="type-eyebrow mb-3">MSP operations</p>
-            <h2 className="type-section">Multi-client workspaces with PSA sync and clean handoff</h2>
-            <p className="type-lede mt-4">
-              Parent MSP account. Isolated client workspaces. ConnectWise Manage sync for tickets
-              you already track. Escalation carries context and SLA expectations to your humans.
-            </p>
+      <section className="border-b border-line py-20 sm:py-28">
+        <Container>
+          <div className="relative">
+            <div className="overflow-hidden rounded-2xl lg:mr-[22%]">
+              <Photo
+                name="msp-lead"
+                alt="IT lead and colleague reviewing a screen in a small MSP office (illustrative)"
+                sizes="(min-width: 1024px) 70vw, 100vw"
+                className="aspect-[4/3] w-full object-cover object-[25%_50%] lg:aspect-[16/10]"
+              />
+            </div>
+            <div className="relative z-10 -mt-24 px-3 sm:ml-auto sm:max-w-[440px] sm:px-0 lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:w-[440px] lg:-translate-y-1/2" data-mock>
+              <MspHub />
+            </div>
           </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                title: "MSP hub",
-                text: "Operate multiple clients without mixing ledgers, policies, or directories.",
-              },
-              {
-                title: "PSA sync",
-                text: "ConnectWise Manage today. Autotask and HaloPSA are on the roadmap.",
-              },
-              {
-                title: "Escalation",
-                text: "When policy says stop, a technician gets the trail: what was tried and why.",
-              },
-            ].map((card) => (
-              <article key={card.title} className="panel p-6">
-                <h3 className="font-semibold text-ink">{card.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{card.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-8">
-            <Link to="/for-msps" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
-              Built for MSP desks
-              <FiArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+          <div className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-12">
+            <h2 className="type-section lg:col-span-6">Multi-client workspaces for MSP desks.</h2>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <p className="type-lede">
+                Work across client workspaces with ConnectWise Manage sync and escalation that carries context when
+                policy stops the agent.
+              </p>
+              <Link to="/for-msps" className="link-arrow mt-6">
+                Built for MSP desks
+                <FiArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* 6. Integrations */}
-      <section className="border-b border-line">
-        <Container className="py-20">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-xl">
-              <p className="type-eyebrow mb-3">Integrations</p>
-              <h2 className="type-section">Chat, identity, PSA, and ticketing</h2>
-            </div>
-            <Link to="/integrations" className="text-sm font-semibold text-brand hover:underline">
-              Integration details
+      <section className="border-b border-line bg-surface py-16 sm:py-20">
+        <Container>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[34px]">
+              Works where your tickets and directories already live.
+            </h2>
+            <Link to="/integrations" className="link-arrow shrink-0">
+              Integrations
+              <FiArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {INTEGRATIONS.map((item) => (
-              <li
-                key={item.name}
-                className="panel flex flex-col gap-2 px-4 py-4"
-              >
-                <span className="text-sm font-semibold text-ink">{item.name}</span>
-                <span
-                  className={`w-fit rounded-md px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-                    item.status === "live"
-                      ? "bg-success/10 text-success"
-                      : "bg-warning/10 text-warning"
-                  }`}
-                >
-                  {item.status === "live" ? "Live" : "Coming"}
+          <ul className="mt-10 grid grid-cols-2 border-l border-t border-line md:grid-cols-5">
+            {INTEGRATIONS.map((i) => (
+              <li key={i.name} className="flex min-h-[88px] flex-col justify-between gap-3 border-b border-r border-line p-4 sm:p-5">
+                <span className={`text-[16px] font-semibold tracking-[-0.01em] ${i.live ? "text-ink" : "text-muted"}`}>
+                  <BrandTitle name={i.name} />
+                </span>
+                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                  <span className={`h-1.5 w-1.5 rounded-full ${i.live ? "bg-success" : "border border-muted"}`} aria-hidden />
+                  {i.live ? "Live" : "Coming"}
                 </span>
               </li>
             ))}
@@ -302,107 +180,62 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 7. Pilot */}
-      <section className="border-b border-line bg-white/40 dark:bg-white/[0.02]">
-        <Container className="grid gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="type-eyebrow mb-3">Pilot</p>
-            <h2 className="type-section">What we ask. What you get back.</h2>
-            <p className="type-lede mt-4">
-              Send a slice of historical tickets. We run them through ResolveMeQ in simulation and
-              return a replay report: what would have been handled, what needed a human, and where
-              policy would have stopped the agent.
+      {/* 7. Replay offer */}
+      <section className="border-b border-line py-20 sm:py-28">
+        <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <h2 className="type-section">Run a free replay on your tickets.</h2>
+            <p className="type-lede mt-5 max-w-md">
+              Send historical tickets. See what it would handle, what needs a human and what policy blocks.
             </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                "No production changes required for the replay",
-                "Sample outputs clearly labeled",
-                "Honest view of fit before any commercial talk",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-ink">
-                  <FiCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="panel lg:col-span-5 lg:col-start-8 p-6">
-            <h3 className="font-semibold text-ink">Replay report</h3>
-            <p className="mt-2 text-sm text-muted">Illustrative layout. Not your data.</p>
-            <div className="mt-5 space-y-3 font-mono text-xs">
-              <div className="flex justify-between border-b border-line pb-2">
-                <span>Tickets reviewed</span>
-                <span>250</span>
-              </div>
-              <div className="flex justify-between border-b border-line pb-2">
-                <span>Handleable under policy</span>
-                <span>138</span>
-              </div>
-              <div className="flex justify-between border-b border-line pb-2">
-                <span>Needs human</span>
-                <span>91</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Blocked by dial = Off</span>
-                <span>21</span>
-              </div>
-            </div>
-            <span className="sample-badge mt-4">Sample data</span>
+            <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">No production changes</p>
             <Button
               to="/pilot"
-              className="mt-6 w-full"
-              onClick={() => trackEvent("cta_pilot", { placement: "home_pilot" })}
+              variant="accent"
+              className="mt-8"
+              onClick={() => trackEvent("cta_pilot", { placement: "home_replay" })}
             >
-              Request a free ticket replay
+              Request your replay
+              <FiArrowRight className="h-4 w-4" aria-hidden />
             </Button>
+          </div>
+          <div className="rounded-2xl bg-[#E6EAF0] p-5 sm:p-10 lg:col-span-6 lg:col-start-7" data-mock>
+            <ReplayReport />
           </div>
         </Container>
       </section>
 
       {/* 8. FAQ */}
-      <section id="faq" className="scroll-mt-24 border-b border-line">
-        <Container className="py-20">
-          <div className="max-w-2xl">
-            <p className="type-eyebrow mb-3">FAQ</p>
-            <h2 className="type-section">Straight answers</h2>
-          </div>
-          <div className="mt-10 divide-y divide-line border-y border-line">
+      <section id="faq" className="scroll-mt-24 border-b border-line py-20 sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <h2 className="type-section lg:col-span-4">Questions</h2>
+          <div className="divide-y divide-line border-y border-line lg:col-span-8">
             {FAQ.map((item) => (
               <details key={item.q} className="group py-5">
-                <summary className="cursor-pointer list-none font-sans text-base font-semibold text-ink marker:content-none">
-                  <span className="flex items-center justify-between gap-4">
-                    {item.q}
-                    <span className="text-muted transition group-open:rotate-45">+</span>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span className="text-[22px] font-normal text-muted transition-transform group-open:rotate-45" aria-hidden>
+                    +
                   </span>
                 </summary>
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{item.a}</p>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{item.a}</p>
               </details>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 9. Closing CTA */}
+      {/* 9. Closing */}
       <section className="bg-surface-dark">
-        <Container className="py-20 text-center">
-          <h2 className="font-display text-3xl font-medium tracking-tight text-on-dark sm:text-4xl">
-            Ready to see what ResolveMeQ would handle?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
-            Run a free replay on your tickets. No invented metrics. Just a clear report.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
-              to="/pilot"
-              onClick={() => trackEvent("cta_pilot", { placement: "home_close" })}
-            >
+        <Container className="py-20 sm:py-28">
+          <h2 className="type-display max-w-[12em] text-[#F4F5F7]">See what your tickets would do.</h2>
+          <p className="mt-5 text-[19px] text-[#AEB6C2]">Free replay. Clear report.</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button to="/pilot" onClick={() => trackEvent("cta_pilot", { placement: "home_close" })}>
               Run a free replay on your tickets
+              <FiArrowRight className="h-4 w-4" aria-hidden />
             </Button>
-            <Button
-              to="/how-it-works"
-              variant="secondary"
-              className="border-white/20 bg-transparent text-on-dark hover:bg-white/5"
-            >
+            <Button to="/how-it-works" variant="onDark">
               See how it works
             </Button>
           </div>

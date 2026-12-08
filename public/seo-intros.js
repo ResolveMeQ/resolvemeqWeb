@@ -4,29 +4,29 @@
  */
 window.__RMQ_SEO_INTROS__ = {
   "/":
-    "ResolveMeQ is an autonomous IT technician for managed service providers. It handles routine identity work such as password resets, MFA resets, account unlocks, onboarding, and offboarding. Identity is verified before directory actions. Autonomy is earned per client and per action type through a dial the MSP controls: off, supervised, or autonomous. Resolutions are verified, and every decision is written to an append-only ledger.\n\n" +
+    "ResolveMeQ is an autonomous IT technician for managed service providers. It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first. Each client's policy decides how much it can do: off, supervised, or autonomous. Only allowed actions execute. The fix is checked, the user confirms, and the ledger records it.\n\n" +
     "This site explains how a job runs, how the trust layer works, which integrations are live, and how to request a free ticket replay. Autotask, HaloPSA, and NinjaOne are roadmap items and are labeled as coming. There are no fake customer logos or invented savings statistics. Legal pages cover privacy, terms, and cookies.",
 
   "/how-it-works":
-    "How it works walks through a ResolveMeQ job path: request intake from Slack, Teams, email, web, or API; identity verification against Okta, Google Workspace, or Microsoft 365; policy authorization; action; post-check; user confirmation; and ledger write. Supervised and autonomous modes share the same path. The difference is whether a human must approve before execution.",
+    "How it works walks through a ResolveMeQ job: a request from Slack, Teams, email, web, or API becomes a structured job. Identity is verified against Okta, Google Workspace, or Microsoft 365 before anything runs. The client's policy decides off, supervised, or autonomous. Only allowed actions execute. The fix is checked, the user confirms, and the ledger records it.",
 
   "/security":
-    "Security and trust explains the separation between the model that recommends and the system that authorizes. Default supervised mode, kill switches, demotion on failure rates, encrypted connector credentials, and the append-only resolution ledger are covered in plain language. The page also states what ResolveMeQ does not claim yet, including SOC 2 and ISO certification.",
+    "Security and trust: you decide how much ResolveMeQ can do. Identity is verified first. The dial is off, supervised, or autonomous. Off means nothing runs for that action. The fix is checked, the user confirms, and the ledger records the result. The page does not claim SOC 2, ISO certification, uptime, encryption at rest, or a staffed support SLA.",
 
   "/integrations":
     "Integrations lists live connectors for Slack, Microsoft Teams, email, Partner API, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Autotask, HaloPSA, and NinjaOne are labeled coming. Use the docs for setup detail.",
 
   "/for-msps":
-    "For MSPs describes multi-client workspaces, PSA sync, client-by-client autonomy dials, and escalation with context. The audience is MSP owners, service delivery managers, and service desk leads.",
+    "For MSPs describes multi-client workspaces, ConnectWise Manage sync, and escalation that carries context when policy stops the agent. The audience is MSP owners, service delivery managers, and service desk leads.",
 
   "/pricing":
     "Pricing is pilot-led. ResolveMeQ is not publishing SME seat price cards while packaging is decided. Request a free ticket replay, then discuss a scoped pilot.",
 
   "/pilot":
-    "Request a free ticket replay. Send a work email and MSP size notes. ResolveMeQ simulates against a historical ticket slice and returns a report. No invented metrics.",
+    "Request a free ticket replay. Send a work email and MSP size notes. ResolveMeQ runs the replay against a historical ticket slice and returns a report. No production changes.",
 
   "/about":
-    "About ResolveMeQ: an early company building an autonomous IT technician for MSPs around identity verification, earned autonomy, and verified resolutions. Contact info@resolvemeq.net.",
+    "About ResolveMeQ: an early, pre-customer company building an autonomous IT technician for MSPs. Nyuydine Bill is building it. Identity is verified first, the client's policy sets the dial, and the ledger records the result. A pilot starts as a free replay with no production changes. Contact info@resolvemeq.net.",
 
   "/blog":
     "The ResolveMeQ journal publishes reviewed notes on MSP operations, identity automation, and trust. Auto-drafted posts are not listed until editorial review.",

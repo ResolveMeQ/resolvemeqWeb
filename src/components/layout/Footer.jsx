@@ -129,8 +129,8 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="type-body mt-4 max-w-sm">
-              An autonomous IT technician for MSPs. It does the work, proves it worked, and logs
-              everything.
+              An autonomous IT technician for MSPs. It verifies the person, proves the fix, and
+              writes the ledger.
             </p>
             <p className="mt-4 text-sm text-muted">
               <a className="hover:text-ink" href="mailto:info@resolvemeq.net">

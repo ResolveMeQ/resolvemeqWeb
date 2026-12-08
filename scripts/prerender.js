@@ -87,6 +87,9 @@ function renderPage(template, route, intros) {
   const canonical = route.path === "/" ? `${SITE}/` : `${SITE}${route.path}`;
   const intro = intros[route.path] || intros["/"] || "";
   let html = template;
+  if (route.path !== "/") {
+    html = html.replace(/\s*<link rel="preload" as="image"[^>]*technician-[^>]*>/i, "");
+  }
 
   html = setTitle(html, route.title);
   html = setCanonical(html, canonical);

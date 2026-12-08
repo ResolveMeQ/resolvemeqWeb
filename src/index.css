@@ -2,34 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
+  /* RGB channels so Tailwind opacity modifiers work in both themes. */
   :root {
-    --paper: #f7f6f2;
-    --ink: #0b1220;
-    --muted: #5c6570;
-    --line: #d9d6cf;
-    --brand: #0b5c48;
-    --brand-fg: #e7f3ee;
-    --brand-soft: #3d9b7f;
-    --accent: #9a3412;
-    --success: #1b7a4e;
-    --warning: #9a6700;
-    --danger: #b42318;
-    --surface-dark: #0b1220;
-    --on-dark: #f7f6f2;
+    --paper: 244 245 247;
+    --surface: 255 255 255;
+    --surface-dark: 12 15 20;
+    --ink: 12 15 20;
+    --muted: 90 101 115;
+    --line: 223 227 234;
+    --brand: 31 75 255;
+    --brand-fg: 255 255 255;
+    --brand-soft: 107 138 255;
+    --on-dark: 244 245 247;
+    --success: 14 122 79;
+    --warning: 154 103 0;
+    --danger: 180 35 24;
   }
 
   .dark {
-    --paper: #0b1220;
-    --ink: #f7f6f2;
-    --muted: #9aa3ad;
-    --line: #2a3140;
-    --brand: #3d9b7f;
-    --brand-fg: #0b1220;
-    --brand-soft: #6fbfa4;
-    --accent: #e07a4e;
-    --surface-dark: #06080d;
-    --on-dark: #f7f6f2;
+    --paper: 12 15 20;
+    --surface: 21 25 32;
+    --surface-dark: 7 9 12;
+    --ink: 244 245 247;
+    --muted: 157 167 181;
+    --line: 39 45 56;
+    --brand: 107 138 255;
+    --brand-fg: 255 255 255;
+    --brand-soft: 107 138 255;
+    --on-dark: 244 245 247;
+    --success: 74 196 140;
+    --warning: 230 176 60;
+    --danger: 240 110 100;
   }
 
   html {
@@ -37,40 +84,52 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans text-[15px] sm:text-base;
-    letter-spacing: -0.011em;
-    font-feature-settings: "kern" 1, "liga" 1;
+    @apply bg-paper text-ink font-sans text-[16px];
+    letter-spacing: -0.006em;
+    font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
     padding-bottom: var(--consent-banner-space, 0px);
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--brand) 28%, white);
+    background: #c9d4ff;
+    color: #0c0f14;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-2 outline-cobalt;
   }
 }
 
 @layer components {
   .type-eyebrow {
-    @apply font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-muted;
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-muted;
   }
 
   .type-display {
-    @apply font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-tight text-ink;
+    @apply font-display font-semibold text-ink;
+    font-size: clamp(2.625rem, 1.4rem + 3.7vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
   }
 
   .type-page-title {
-    @apply font-display text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-[1.12] tracking-tight text-ink;
+    @apply font-display font-semibold text-ink;
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.042em;
   }
 
   .type-section {
-    @apply font-display text-3xl sm:text-4xl font-medium leading-[1.12] tracking-tight text-ink;
+    @apply font-display font-semibold text-ink;
+    font-size: clamp(2rem, 1.35rem + 2.3vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
   }
 
   .type-lede {
-    @apply font-sans text-lg text-muted leading-relaxed;
+    @apply font-sans text-muted;
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+    line-height: 1.45;
   }
 
   .type-body {
@@ -78,27 +137,47 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-brand-fg transition-colors hover:bg-[#094a3a] dark:hover:bg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+    @apply inline-flex whitespace-nowrap h-12 items-center justify-center gap-2 rounded-[10px] bg-cobalt px-5 text-[15px] font-semibold text-white transition-colors hover:bg-cobalt-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
+  }
+
+  .btn-accent {
+    @apply inline-flex whitespace-nowrap h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-5 text-[15px] font-semibold text-[#0C0F14] transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white dark:hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+    @apply inline-flex whitespace-nowrap h-12 items-center justify-center gap-2 rounded-[10px] border border-ink/15 bg-transparent px-5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-ink/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
+  }
+
+  .btn-on-dark {
+    @apply inline-flex whitespace-nowrap h-12 items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-transparent px-5 text-[15px] font-semibold text-on-dark transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-soft;
+  }
+
+  .btn-ink {
+    @apply inline-flex whitespace-nowrap h-10 items-center justify-center gap-2 rounded-[9px] bg-ink px-4 text-[14px] font-semibold text-paper transition-colors hover:bg-ink/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-ink/80 transition-colors hover:bg-ink/5;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-[15px] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline underline-offset-4;
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-line bg-white dark:bg-ink/40 px-4 py-3 text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25;
+    @apply w-full h-12 rounded-[10px] border border-line bg-surface px-4 text-ink placeholder:text-muted/70 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/25;
   }
 
   .panel {
-    @apply rounded-xl border border-line bg-white/80 dark:bg-white/[0.03] shadow-panel;
+    @apply rounded-xl border border-line bg-surface shadow-panel;
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-ink/[0.06] bg-white text-[#0C0F14] shadow-float;
   }
 
   .sample-badge {
-    @apply inline-flex items-center rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted;
+    @apply inline-flex items-center rounded-full border border-line px-2 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-muted;
   }
 
   .seo-static-h1,

@@ -12,7 +12,7 @@ const MARKETING_PAGES = [
     path: "/",
     title: "ResolveMeQ — Autonomous IT technician for MSPs",
     description:
-      "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the result, and logs everything.",
+      "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the fix, and records it in a ledger.",
     h1: "ResolveMeQ",
     priority: "1.0",
   },
@@ -20,14 +20,14 @@ const MARKETING_PAGES = [
     path: "/how-it-works",
     title: `How it works — ${BASE}`,
     description:
-      "How ResolveMeQ runs an MSP identity job: request, verify, authorize, act, confirm, and log.",
+      "How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger.",
     h1: "How ResolveMeQ works",
   },
   {
     path: "/security",
     title: `Security and trust — ${BASE}`,
     description:
-      "How ResolveMeQ separates recommendation from authorization, defaults to supervised mode, and logs verified resolutions.",
+      "Identity is verified first. The client's policy decides what can run. The ledger records the result.",
     h1: "Security and trust",
   },
   {
@@ -41,7 +41,7 @@ const MARKETING_PAGES = [
     path: "/for-msps",
     title: `For MSPs — ${BASE}`,
     description:
-      "ResolveMeQ for managed service providers: multi-client workspaces, PSA sync, earned autonomy, and verified closes.",
+      "Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context.",
     h1: "For MSPs",
   },
   {
@@ -55,14 +55,14 @@ const MARKETING_PAGES = [
     path: "/pilot",
     title: `Pilot request — ${BASE}`,
     description:
-      "Request a free ResolveMeQ ticket replay for your MSP. No invented metrics. Clear report back.",
+      "Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report.",
     h1: "Pilot request",
   },
   {
     path: "/about",
     title: `About — ${BASE}`,
     description:
-      "ResolveMeQ builds an autonomous IT technician for MSPs, centered on identity verification, earned autonomy, and verified resolutions.",
+      "An early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result.",
     h1: "About ResolveMeQ",
   },
   {
