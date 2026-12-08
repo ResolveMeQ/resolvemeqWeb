@@ -11,13 +11,13 @@ const SITE = "https://resolvemeq.net";
 const outFile = path.join(__dirname, "..", "public", "sitemap.xml");
 
 const marketingSections = [
-  "features",
-  "solutions",
-  "workflow",
+  "how-it-works",
+  "security",
+  "integrations",
+  "for-msps",
   "pricing",
-  "faq",
-  "contact",
-  "newsletter",
+  "pilot",
+  "about",
 ];
 
 /** Keep in sync with src/data/productManual.js slugs */

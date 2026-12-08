@@ -132,11 +132,13 @@ const BlogPost = () => {
     );
   }
 
-  const pageTitle = `${post.title} | Blog | Resolve Me Quickly (ResolveMeQ)`;
+  const pageTitle = `${post.title} | Blog | ResolveMeQ`;
   const path = `/blog/${post.slug}`;
   const postUrl = `${SITE_URL}${path}`;
   const shareImage = resolveShareImage(post);
   const heroImage = post.imageUrl || post.ogImage;
+  const hideFromIndex =
+    Boolean(post.isAiGenerated) && post.editorialApproved !== true;
 
   const blogPostingLd = {
     "@context": "https://schema.org",
@@ -198,6 +200,7 @@ const BlogPost = () => {
         twitterImage={shareImage}
         articlePublishedTime={`${post.isoDate}T12:00:00.000Z`}
         articleAuthor={authorName}
+        noindex={hideFromIndex}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(blogPostingLd)}</script>

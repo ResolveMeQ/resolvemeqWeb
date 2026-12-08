@@ -1,89 +1,87 @@
 /**
  * Shared route list + SEO fields for post-build prerender.
- * Keep titles/descriptions aligned with src/seo/marketingSectionSeo.js and public/seo-boot.js.
  */
 const SITE = "https://resolvemeq.net";
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 const TWITTER_IMAGE = `${SITE}/assets/twitter-image.png`;
 
-const BASE = "Resolve Me Quickly (ResolveMeQ)";
+const BASE = "ResolveMeQ";
 
 const MARKETING_PAGES = [
   {
     path: "/",
-    title: "Resolve Me Quickly (ResolveMeQ) - AI-Powered IT Support Automation",
+    title: "ResolveMeQ — Autonomous IT technician for MSPs",
     description:
-      "Resolve Me Quickly (ResolveMeQ) uses AI to deflect tickets, speed resolution, and keep context on escalation. Try it free.",
-    h1: "Resolve Me Quickly (ResolveMeQ)",
+      "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the fix, and records it in a ledger.",
+    h1: "ResolveMeQ",
     priority: "1.0",
   },
   {
-    path: "/features",
-    title: `Features — ${BASE}`,
-    description:
-      "AI ticket deflection, smart escalation with full context, integrations, and analytics. See how ResolveMeQ fits your IT stack.",
-    h1: "ResolveMeQ Features",
-  },
-  {
-    path: "/solutions",
-    title: `Solutions — ${BASE}`,
-    description:
-      "IT support automation by industry, team, household, or individual—tailored flows without replacing your help desk.",
-    h1: "ResolveMeQ Solutions",
-  },
-  {
-    path: "/workflow",
+    path: "/how-it-works",
     title: `How it works — ${BASE}`,
     description:
-      "From intake to resolution: how ResolveMeQ normalizes requests, suggests fixes from your knowledge, and escalates with context.",
-    h1: "How ResolveMeQ Works",
+      "How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger.",
+    h1: "How ResolveMeQ works",
+  },
+  {
+    path: "/security",
+    title: `Security and trust — ${BASE}`,
+    description:
+      "Identity is verified first. The client's policy decides what can run. The ledger records the result.",
+    h1: "Security and trust",
+  },
+  {
+    path: "/integrations",
+    title: `Integrations — ${BASE}`,
+    description:
+      "Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly.",
+    h1: "Integrations",
+  },
+  {
+    path: "/for-msps",
+    title: `For MSPs — ${BASE}`,
+    description:
+      "Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context.",
+    h1: "For MSPs",
   },
   {
     path: "/pricing",
     title: `Pricing — ${BASE}`,
     description:
-      "Plans for teams of every size. 14-day trial, no card to start. Compare Starter, Pro, and Enterprise.",
-    h1: "ResolveMeQ Pricing",
+      "ResolveMeQ is pilot-led while we package commercial plans. Request a free ticket replay.",
+    h1: "Pricing",
   },
   {
-    path: "/faq",
-    title: `FAQ — ${BASE}`,
+    path: "/pilot",
+    title: `Pilot request — ${BASE}`,
     description:
-      "Answers about ResolveMeQ: enterprise fit, trials, data handling, and how we work alongside your existing tools.",
-    h1: "ResolveMeQ FAQ",
+      "Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report.",
+    h1: "Pilot request",
   },
   {
-    path: "/contact",
-    title: `Contact & demo — ${BASE}`,
+    path: "/about",
+    title: `About — ${BASE}`,
     description:
-      "Request a walkthrough or open the app. Sales, knowledge base, and trial links—no spam, no twenty-field forms.",
-    h1: "Contact ResolveMeQ",
-  },
-  {
-    path: "/newsletter",
-    title: `Newsletter — ${BASE}`,
-    description:
-      "Product notes, IT automation ideas, and changelog-style updates from ResolveMeQ—low frequency, no fluff.",
-    h1: "ResolveMeQ Newsletter",
+      "An early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result.",
+    h1: "About ResolveMeQ",
   },
   {
     path: "/blog",
-    title: `Journal — ${BASE}`,
-    description:
-      "Product notes, IT operations, and support automation from ResolveMeQ—practical write-ups for service desks.",
+    title: `Blog — ${BASE}`,
+    description: "Notes on MSP operations, identity automation, and trust. Reviewed journal posts only.",
     h1: "ResolveMeQ Journal",
   },
   {
     path: "/docs",
     title: `Documentation — ${BASE}`,
     description:
-      "Complete ResolveMeQ product manual: tickets, AI chat, knowledge base, workflows, automation, integrations, analytics, MSP mode, and Partner API.",
+      "ResolveMeQ product manual: tickets, workflows, automation, integrations, MSP mode, security audit log, and Partner API.",
     h1: "ResolveMeQ Documentation",
   },
   {
     path: "/privacy",
     title: `Privacy Policy — ${BASE}`,
-    description: "How ResolveMeQ collects, uses, and protects personal data on resolvemeq.net and app.resolvemeq.net.",
+    description: "How ResolveMeQ collects, uses, and protects personal data.",
     h1: "Privacy Policy",
   },
   {
@@ -95,12 +93,11 @@ const MARKETING_PAGES = [
   {
     path: "/cookies",
     title: `Cookie Policy — ${BASE}`,
-    description: "Cookies and similar technologies used on ResolveMeQ properties, and how to manage consent.",
+    description: "Cookies and similar technologies used on ResolveMeQ properties.",
     h1: "Cookie Policy",
   },
 ];
 
-/** Keep in sync with src/data/productManual.js */
 const DOC_CHAPTERS = [
   { slug: "overview", title: "Platform overview" },
   { slug: "getting-started", title: "Getting started" },
@@ -128,20 +125,24 @@ function loadIntros() {
   const fs = require("fs");
   const path = require("path");
   const file = path.join(__dirname, "..", "public", "seo-intros.js");
-  const src = fs.readFileSync(file, "utf8");
-  const sandbox = { window: {} };
-  // eslint-disable-next-line no-new-func
-  const run = new Function("window", src + "\n;return window.__RMQ_INTROS;");
-  return run(sandbox.window) || {};
+  if (!fs.existsSync(file)) return {};
+  const raw = fs.readFileSync(file, "utf8");
+  const match = raw.match(/window\.__RMQ_SEO_INTROS__\s*=\s*(\{[\s\S]*?\});/);
+  if (!match) return {};
+  try {
+    // eslint-disable-next-line no-new-func
+    return Function(`"use strict"; return (${match[1]});`)();
+  } catch (_) {
+    return {};
+  }
 }
 
 function paragraphsToHtml(text) {
-  return String(text || "")
+  const parts = String(text || "")
     .split(/\n\n+/)
     .map((p) => p.trim())
-    .filter(Boolean)
-    .map((p) => `<p>${escapeHtml(p)}</p>`)
-    .join("\n");
+    .filter(Boolean);
+  return parts.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
 }
 
 module.exports = {

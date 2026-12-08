@@ -1,6 +1,6 @@
 {
   "short_name": "ResolveMeQ",
-  "name": "ResolveMeQ - AI-Powered IT Support Automation",
+  "name": "ResolveMeQ — Autonomous IT technician for MSPs",
   "icons": [
     {
       "src": "favicon.svg",
@@ -9,17 +9,23 @@
       "purpose": "any"
     },
     {
-      "src": "assets/logo-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#2563EB",
-  "background_color": "#0B1220",
-  "description": "Transform your IT support with ResolveMeQ's AI-powered automation. Reduce ticket resolution time by 40%, improve team efficiency, and enhance user satisfaction.",
+  "theme_color": "#F4F5F7",
+  "background_color": "#F4F5F7",
+  "description": "An autonomous IT technician for managed service providers. Identity verified before action, autonomy set per client, resolutions verified and logged.",
   "orientation": "portrait",
-  "categories": ["business", "productivity", "utilities"]
+  "categories": ["business", "productivity"]
 }

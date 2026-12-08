@@ -59,29 +59,43 @@ function parseStaticPosts(src) {
 
 function normalizeApiPost(raw) {
   if (!raw || !raw.slug) return null;
+  const isAiGenerated = Boolean(raw.isAiGenerated ?? raw.is_ai_generated);
+  const editorialApproved = Boolean(
+    raw.editorialApproved ?? raw.editorial_approved ?? !isAiGenerated
+  );
   return {
     slug: raw.slug,
     title: raw.title || raw.slug,
     isoDate: raw.isoDate || raw.iso_date || "",
     excerpt: raw.excerpt || "",
     authorName: raw.authorName || raw.author_name || "",
+    isAiGenerated,
+    editorialApproved,
     source: "api",
   };
+}
+
+function isJournalVisible(post) {
+  if (!post) return false;
+  if (post.isAiGenerated && !post.editorialApproved) return false;
+  return true;
 }
 
 function mergePosts(apiPosts, staticPosts) {
   const bySlug = new Map();
   for (const post of staticPosts) {
-    bySlug.set(post.slug, post);
+    bySlug.set(post.slug, { ...post, isAiGenerated: false, editorialApproved: true });
   }
   for (const post of apiPosts) {
     bySlug.set(post.slug, post);
   }
-  return Array.from(bySlug.values()).sort((a, b) => {
-    const da = a.isoDate || "";
-    const db = b.isoDate || "";
-    return db.localeCompare(da);
-  });
+  return Array.from(bySlug.values())
+    .filter(isJournalVisible)
+    .sort((a, b) => {
+      const da = a.isoDate || "";
+      const db = b.isoDate || "";
+      return db.localeCompare(da);
+    });
 }
 
 async function fetchApiPosts() {

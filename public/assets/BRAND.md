@@ -1,29 +1,18 @@
 # ResolveMeQ brand assets
 
-Use these SVGs anywhere (web, docs, slides, partners). Prefer SVG; rasterize only when a host requires PNG.
+Source of truth: `docs/b1-brand/` (geometry in `marks.mjs`, rebuild with `build-production.mjs`).
 
-## Quick pick
+| Use | File |
+|---|---|
+| Mark | `logo-mark.svg`, `logo-mark-on-dark.svg`, `logo-mark-cobalt.svg`, `logo-mark-mono-black.svg`, `logo-mark-mono-white.svg` |
+| Horizontal lockup | `logo-lockup.svg`, `logo-lockup-on-dark.svg`, `logo-lockup-cobalt.svg`, mono variants |
+| Stacked lockup | `logo-stacked.svg`, `logo-stacked-on-dark.svg`, mono variants |
+| Favicon | `/favicon.svg` (cobalt ticket), `/favicon.ico` (16/32/48) |
+| App icon | `app-icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
+| Social share | `og-image.png`, `twitter-image.png` (1200×630) |
 
-| Need | File |
-|------|------|
-| Favicon / app icon | `logo-app-icon.svg` or `/favicon.svg` |
-| Sidebar collapsed / avatar | `logo-mark.svg` |
-| Header / auth (light bg) | `logo-lockup.svg` |
-| Header / auth (dark bg) | `logo-lockup-on-dark.svg` |
-| Tall placements / splash | `logo-stacked.svg` / `-on-dark` |
-| Text-only | `logo-wordmark*.svg` |
-| Single-color print / watermark | `*-mono-black.svg` / `*-mono-white.svg` |
+Palette (A, Ink & Cobalt): paper `#F4F5F7`, ink `#0C0F14`, muted `#5A6573`, cobalt `#1F4BFF`, soft cobalt `#6B8AFF` (small text on dark), accent `#FF5A1F` (one or two actions per page). No gradients.
 
-## Naming
+Type: Schibsted Grotesk (display and UI), JetBrains Mono (system labels). Self-hosted woff2 in `/fonts`.
 
-- **mark** — icon only (gear)
-- **lockup** — mark + ResolveMeQ (horizontal)
-- **stacked** — mark above ResolveMeQ
-- **wordmark** — ResolveMeQ text only
-- **on-dark** — tuned for dark backgrounds
-- **mono-black / mono-white** — single-color
-
-## Colors
-
-- Brand cyan: `#06B6D4` / `#22D3EE`
-- Ink: `#0F172A` / `#0B1220`
+Wordmarks are outlined paths; do not retype the name in another font.
