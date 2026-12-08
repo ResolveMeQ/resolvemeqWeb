@@ -1,31 +1,31 @@
 /**
  * Marketing blog API client.
- * Fetches published posts from Django; static posts in blogPosts.js remain as fallback.
+ * Fetches published posts from Django; static posts remain as fallback.
+ * AI-generated posts are excluded from the public journal list unless approved.
  */
+
+import { env } from "../lib/env";
 
 function trimSlash(s) {
   return (s || "").replace(/\/+$/, "");
 }
 
 function defaultApiOrigin() {
-  return process.env.NODE_ENV === "development"
-    ? "http://localhost:8000"
-    : "https://api.resolvemeq.net";
+  return import.meta.env.DEV ? "http://localhost:8000" : "https://api.resolvemeq.net";
 }
 
 function resolveApiOrigin() {
-  const fromEnv = trimSlash(process.env.REACT_APP_API_ORIGIN || process.env.REACT_APP_PUBLIC_API_URL || "");
+  const fromEnv = trimSlash(env("API_ORIGIN") || env("PUBLIC_API_URL") || "");
   if (fromEnv) return fromEnv;
   return defaultApiOrigin();
 }
 
 const marketingDisabled =
-  process.env.REACT_APP_MARKETING_API_DISABLED === "true" ||
-  process.env.REACT_APP_MARKETING_API_DISABLED === "1";
+  env("MARKETING_API_DISABLED") === "true" || env("MARKETING_API_DISABLED") === "1";
 
 export function getBlogApiBaseUrl() {
   if (marketingDisabled) return null;
-  const explicit = process.env.REACT_APP_BLOG_API_URL?.trim();
+  const explicit = env("BLOG_API_URL").trim();
   if (explicit) return trimSlash(explicit);
   return `${resolveApiOrigin()}/api/blog`;
 }
@@ -33,6 +33,10 @@ export function getBlogApiBaseUrl() {
 export function normalizeBlogPost(raw) {
   if (!raw) return null;
   const imageUrl = raw.imageUrl || raw.image_url || raw.ogImage || null;
+  const isAiGenerated = Boolean(raw.isAiGenerated ?? raw.is_ai_generated);
+  const editorialApproved = Boolean(
+    raw.editorialApproved ?? raw.editorial_approved ?? (!isAiGenerated)
+  );
   return {
     slug: raw.slug,
     title: raw.title,
@@ -45,8 +49,16 @@ export function normalizeBlogPost(raw) {
     authorName: raw.authorName || raw.author_name,
     imageUrl,
     ogImage: raw.ogImage || imageUrl || null,
-    isAiGenerated: Boolean(raw.isAiGenerated ?? raw.is_ai_generated),
+    isAiGenerated,
+    editorialApproved,
   };
+}
+
+/** Public journal visibility: human posts, or AI posts explicitly approved. */
+export function isJournalVisible(post) {
+  if (!post) return false;
+  if (post.isAiGenerated && !post.editorialApproved) return false;
+  return true;
 }
 
 export async function fetchBlogPosts() {
@@ -84,18 +96,19 @@ export async function fetchBlogPostBySlug(slug) {
   }
 }
 
-/** Merge API posts with static fallback; API wins on slug collision. */
 export function mergeBlogPosts(apiPosts, staticPosts) {
   const bySlug = new Map();
   for (const p of staticPosts || []) {
-    if (p?.slug) bySlug.set(p.slug, p);
+    if (p?.slug) bySlug.set(p.slug, { ...p, isAiGenerated: false, editorialApproved: true });
   }
   for (const p of apiPosts || []) {
     if (p?.slug) bySlug.set(p.slug, p);
   }
-  return Array.from(bySlug.values()).sort((a, b) => {
-    const da = a.isoDate || "";
-    const db = b.isoDate || "";
-    return db.localeCompare(da);
-  });
+  return Array.from(bySlug.values())
+    .filter(isJournalVisible)
+    .sort((a, b) => {
+      const da = a.isoDate || "";
+      const db = b.isoDate || "";
+      return db.localeCompare(da);
+    });
 }

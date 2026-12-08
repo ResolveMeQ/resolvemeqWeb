@@ -1,14 +1,5 @@
 /**
  * Sync SEO for the SPA HTML shell before React hydrates.
- * Keeps canonical, title, and primary meta aligned with the URL so crawlers
- * that execute this script do not treat every route as a duplicate of /.
- *
- * When editing marketing copy, keep in sync with:
- * - src/seo/marketingSectionSeo.js
- * - src/seo/siteDefaults.js
- * - Blog / legal PageSeo components
- * - src/data/blogPosts.js (journal article titles / H1s by slug)
- * - public/seo-intros.js (first-paint body copy for word count / crawlers)
  */
 (function () {
   var SITE = "https://resolvemeq.net";
@@ -21,15 +12,11 @@
   var path = normPath(window.location.pathname);
   var canonical = SITE + (path === "/" ? "/" : path);
 
-  var BASE = "Resolve Me Quickly (ResolveMeQ)";
-  var DEFAULT_TITLE = BASE + " - AI-Powered IT Support Automation";
+  var BASE = "ResolveMeQ";
+  var DEFAULT_TITLE = "ResolveMeQ — Autonomous IT technician for MSPs";
   var DEFAULT_DESC =
-    "Resolve Me Quickly (ResolveMeQ) uses AI to deflect tickets, speed resolution, and keep context on escalation. Try it free.";
-  var DEFAULT_OG_DESC =
-    "Resolve Me Quickly (ResolveMeQ): AI IT support automation—deflect tickets, resolve faster, escalate with full context.";
-  var TW_TITLE_SHORT = BASE + " - AI-Powered IT Support";
+    "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the result, and logs everything.";
 
-  /** Journal post H1s — keep in sync with src/data/blogPosts.js titles */
   var BLOG_H1_BY_SLUG = {
     "how-ai-transforms-it-support": "How AI Is Transforming IT Support in 2025",
     "best-practices-ticket-routing": "Best Practices for Smart Ticket Routing",
@@ -42,213 +29,123 @@
     "/": {
       title: DEFAULT_TITLE,
       desc: DEFAULT_DESC,
-      ogTitle: DEFAULT_TITLE,
-      twTitle: TW_TITLE_SHORT,
-      h1: "Transform your IT support with AI automation",
+      h1: "An autonomous IT technician for MSPs",
     },
-    "/features": {
-      title: "Features — " + BASE,
-      desc: "AI ticket deflection, smart escalation with full context, integrations, and analytics. See how ResolveMeQ fits your IT stack.",
-      ogTitle: "Features | " + BASE,
-      twTitle: "Features | " + BASE,
-      h1: "Features for smarter IT support",
-    },
-    "/solutions": {
-      title: "Solutions — " + BASE,
-      desc: "IT support automation by industry, team, household, or individual—tailored flows without replacing your help desk.",
-      ogTitle: "Solutions | " + BASE,
-      twTitle: "Solutions | " + BASE,
-      h1: "IT support automation solutions",
-    },
-    "/workflow": {
+    "/how-it-works": {
       title: "How it works — " + BASE,
-      desc: "From intake to resolution: how ResolveMeQ normalizes requests, suggests fixes from your knowledge, and escalates with context.",
-      ogTitle: "How it works | " + BASE,
-      twTitle: "How it works | " + BASE,
+      desc: "How ResolveMeQ runs an MSP identity job: request, verify, authorize, act, confirm, and log.",
       h1: "How ResolveMeQ works",
+    },
+    "/security": {
+      title: "Security and trust — " + BASE,
+      desc: "How ResolveMeQ separates recommendation from authorization, defaults to supervised mode, and logs verified resolutions.",
+      h1: "Security and trust",
+    },
+    "/integrations": {
+      title: "Integrations — " + BASE,
+      desc: "Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly.",
+      h1: "Integrations",
+    },
+    "/for-msps": {
+      title: "For MSPs — " + BASE,
+      desc: "ResolveMeQ for managed service providers: multi-client workspaces, PSA sync, earned autonomy, and verified closes.",
+      h1: "For MSPs",
     },
     "/pricing": {
       title: "Pricing — " + BASE,
-      desc: "Plans for teams of every size. 14-day trial, no card to start. Compare Starter, Pro, and Enterprise.",
-      ogTitle: "Pricing | " + BASE,
-      twTitle: "Pricing | " + BASE,
-      h1: "Pricing and plans",
+      desc: "ResolveMeQ is pilot-led while we package commercial plans. Request a free ticket replay.",
+      h1: "Pricing",
     },
-    "/faq": {
-      title: "FAQ — " + BASE,
-      desc: "Answers about ResolveMeQ: enterprise fit, trials, data handling, and how we work alongside your existing tools.",
-      ogTitle: "FAQ | " + BASE,
-      twTitle: "FAQ | " + BASE,
-      h1: "Frequently asked questions",
+    "/pilot": {
+      title: "Pilot request — " + BASE,
+      desc: "Request a free ResolveMeQ ticket replay for your MSP.",
+      h1: "Pilot request",
     },
-    "/contact": {
-      title: "Contact & demo — " + BASE,
-      desc: "Request a walkthrough or open the app. Sales, knowledge base, and trial links—no spam, no twenty-field forms.",
-      ogTitle: "Contact | " + BASE,
-      twTitle: "Contact | " + BASE,
-      h1: "Contact and demos",
-    },
-    "/newsletter": {
-      title: "Newsletter — " + BASE,
-      desc: "Product notes, IT automation ideas, and changelog-style updates from ResolveMeQ—low frequency, no fluff.",
-      ogTitle: "Newsletter | " + BASE,
-      twTitle: "Newsletter | " + BASE,
-      h1: "Newsletter",
+    "/about": {
+      title: "About — " + BASE,
+      desc: "ResolveMeQ builds an autonomous IT technician for MSPs.",
+      h1: "About ResolveMeQ",
     },
     "/blog": {
-      title: "Blog | " + BASE,
-      desc: "Insights on AI-powered IT support, ticket automation, and helpdesk best practices from the Resolve Me Quickly team.",
-      ogTitle: "Blog | " + BASE,
-      twTitle: "Blog | " + BASE,
-      h1: "Field notes on support operations",
-    },
-    "/privacy": {
-      title: "Privacy Policy | " + BASE,
-      desc: "Resolve Me Quickly (ResolveMeQ) Privacy Policy. How we collect, use, and protect your data.",
-      ogTitle: "Privacy Policy | " + BASE,
-      twTitle: "Privacy Policy | " + BASE,
-      h1: "Privacy Policy",
-    },
-    "/terms": {
-      title: "Terms of Service | " + BASE,
-      desc: "Resolve Me Quickly (ResolveMeQ) Terms of Service. Rules for using our website and services.",
-      ogTitle: "Terms of Service | " + BASE,
-      twTitle: "Terms of Service | " + BASE,
-      h1: "Terms of Service",
-    },
-    "/cookies": {
-      title: "Cookie Policy | " + BASE,
-      desc: "Resolve Me Quickly (ResolveMeQ) Cookie Policy. How we use cookies and similar technologies.",
-      ogTitle: "Cookie Policy | " + BASE,
-      twTitle: "Cookie Policy | " + BASE,
-      h1: "Cookie Policy",
+      title: "Blog — " + BASE,
+      desc: "Notes on MSP operations, identity automation, and trust. Reviewed journal posts only.",
+      h1: "ResolveMeQ Journal",
     },
     "/docs": {
       title: "Documentation — " + BASE,
-      desc: "Complete ResolveMeQ product manual: tickets, AI chat, workflows, automation rules, integrations, analytics, MSP mode, security audit log, and Partner API.",
-      ogTitle: "Documentation | " + BASE,
-      twTitle: "Documentation | " + BASE,
-      h1: "ResolveMeQ product manual",
+      desc: "ResolveMeQ product manual for admins, technicians, and partners.",
+      h1: "ResolveMeQ Documentation",
+    },
+    "/privacy": {
+      title: "Privacy Policy — " + BASE,
+      desc: "How ResolveMeQ collects, uses, and protects personal data.",
+      h1: "Privacy Policy",
+    },
+    "/terms": {
+      title: "Terms of Service — " + BASE,
+      desc: "Terms governing use of ResolveMeQ websites and software.",
+      h1: "Terms of Service",
+    },
+    "/cookies": {
+      title: "Cookie Policy — " + BASE,
+      desc: "Cookies and similar technologies used on ResolveMeQ properties.",
+      h1: "Cookie Policy",
     },
   };
 
-  var DOCS_H1_BY_SLUG = {
-    overview: "Platform overview",
-    "getting-started": "Getting started",
-    "tickets-and-ai": "Tickets and AI chat",
-    "knowledge-base": "Knowledge base",
-    workflows: "Workflows and playbooks",
-    "automation-rules": "Automation rules",
-    integrations: "Integrations",
-    analytics: "Analytics and metrics",
-    "msp-mode": "MSP mode",
-    "workspace-permissions": "Workspace permissions",
-    "security-and-audit": "Security and audit log",
-    "partner-api": "Partner API",
-  };
-
-  function introForPath(p) {
-    var M = window.__RMQ_INTROS;
-    if (!M) return "";
-    return M[p] || M["__default__"] || "";
-  }
-
-  function pick() {
-    if (byPath[path]) {
-      return Object.assign({}, byPath[path], { intro: introForPath(path) });
-    }
-    if (path.indexOf("/blog/") === 0) {
-      var slug = path.slice(6);
-      var articleH1 = BLOG_H1_BY_SLUG[slug];
-      return {
-        title: articleH1 ? articleH1 + " | Blog | " + BASE : "Journal article — " + BASE,
-        desc:
-          "Field notes on IT support operations, routing, knowledge, and metrics from the ResolveMeQ journal.",
-        ogTitle: articleH1 ? articleH1 + " | " + BASE : "Journal — " + BASE,
-        twTitle: articleH1 ? articleH1 + " | " + BASE : "Journal — " + BASE,
-        h1: articleH1 || "ResolveMeQ journal article",
-        intro: introForPath(path),
-      };
-    }
-    if (path.indexOf("/docs/") === 0) {
-      var docSlug = path.slice(6);
-      var docH1 = DOCS_H1_BY_SLUG[docSlug];
-      return {
-        title: docH1 ? docH1 + " — ResolveMeQ Documentation" : "Documentation — " + BASE,
-        desc:
-          "ResolveMeQ documentation: how to use tickets, workflows, integrations, analytics, and the Partner API.",
-        ogTitle: docH1 ? docH1 + " | ResolveMeQ Docs" : "Documentation | " + BASE,
-        twTitle: docH1 ? docH1 + " | ResolveMeQ Docs" : "Documentation | " + BASE,
-        h1: docH1 || "ResolveMeQ documentation",
-        intro: introForPath(path),
-      };
-    }
-    return {
-      title: DEFAULT_TITLE,
-      desc: DEFAULT_DESC,
-      ogTitle: DEFAULT_TITLE,
-      twTitle: TW_TITLE_SHORT,
-      h1: "Resolve Me Quickly (ResolveMeQ)",
-      intro: introForPath(path),
+  var meta = byPath[path];
+  if (!meta && path.indexOf("/blog/") === 0) {
+    var slug = path.slice("/blog/".length);
+    var h1 = BLOG_H1_BY_SLUG[slug] || "ResolveMeQ Journal";
+    meta = {
+      title: h1 + " — " + BASE + " Journal",
+      desc: "From the ResolveMeQ journal.",
+      h1: h1,
     };
   }
-  var seo = pick();
-  var ogDesc = DEFAULT_OG_DESC;
-  if (path !== "/" && seo.desc) ogDesc = seo.desc;
+  if (!meta && path.indexOf("/docs/") === 0) {
+    meta = {
+      title: "Docs — " + BASE,
+      desc: "ResolveMeQ product manual chapter.",
+      h1: "ResolveMeQ Docs",
+    };
+  }
+  if (!meta) meta = { title: DEFAULT_TITLE, desc: DEFAULT_DESC, h1: "ResolveMeQ" };
 
-  document.title = seo.title;
-
-  function setMetaByName(name, content) {
-    var el = document.querySelector('meta[name="' + name + '"]');
+  function upsertMeta(attr, key, value) {
+    var sel = attr === "property" ? 'meta[property="' + key + '"]' : 'meta[name="' + key + '"]';
+    var el = document.head.querySelector(sel);
     if (!el) {
       el = document.createElement("meta");
-      el.setAttribute("name", name);
+      el.setAttribute(attr, key);
       document.head.appendChild(el);
     }
-    el.setAttribute("content", content);
-  }
-  function setMetaByProperty(prop, content) {
-    var el = document.querySelector('meta[property="' + prop + '"]');
-    if (!el) {
-      el = document.createElement("meta");
-      el.setAttribute("property", prop);
-      document.head.appendChild(el);
-    }
-    el.setAttribute("content", content);
+    el.setAttribute("content", value);
   }
 
-  setMetaByName("title", seo.title);
-  setMetaByName("description", seo.desc);
-  setMetaByProperty("og:type", "website");
-  setMetaByProperty("og:url", canonical);
-  setMetaByProperty("og:title", seo.ogTitle || seo.title);
-  setMetaByProperty("og:description", ogDesc);
-  setMetaByName("twitter:card", "summary_large_image");
-  setMetaByName("twitter:url", canonical);
-  setMetaByName("twitter:title", seo.twTitle || seo.title);
-  setMetaByName("twitter:description", ogDesc);
+  document.title = meta.title;
+  var can = document.getElementById("rmq-canonical");
+  if (can) can.setAttribute("href", canonical);
+  upsertMeta("name", "description", meta.desc);
+  upsertMeta("property", "og:title", meta.title);
+  upsertMeta("property", "og:description", meta.desc);
+  upsertMeta("property", "og:url", canonical);
+  upsertMeta("name", "twitter:title", meta.title);
+  upsertMeta("name", "twitter:description", meta.desc);
+  upsertMeta("name", "twitter:url", canonical);
 
-  var link = document.getElementById("rmq-canonical");
-  if (link) link.setAttribute("href", canonical);
+  var h1el = document.getElementById("rmq-h1");
+  if (h1el) h1el.textContent = meta.h1 || meta.title;
 
-  var h1El = document.getElementById("rmq-h1");
-  if (h1El) {
-    h1El.textContent = seo.h1 || BASE;
-  }
-
-  function fillSeoBody(text) {
-    var el = document.getElementById("rmq-seo-body");
-    if (!el || !text) return;
-    el.textContent = "";
-    String(text)
+  var intros = window.__RMQ_SEO_INTROS__ || {};
+  var intro = intros[path] || intros["/"] || "";
+  var body = document.getElementById("rmq-seo-body");
+  if (body && intro) {
+    body.innerHTML = String(intro)
       .split(/\n\n+/)
-      .forEach(function (block) {
-        var t = block.replace(/\s+/g, " ").trim();
-        if (!t) return;
-        var p = document.createElement("p");
-        p.textContent = t;
-        el.appendChild(p);
-      });
+      .map(function (p) {
+        return "<p>" + p.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>";
+      })
+      .join("");
   }
-  fillSeoBody(seo.intro || "");
 })();

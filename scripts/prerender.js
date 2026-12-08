@@ -139,7 +139,7 @@ function writeRoute(routePath, html) {
 
 async function main() {
   if (!fs.existsSync(indexFile)) {
-    console.error("build/index.html missing — run craco build first");
+    console.error("build/index.html missing — run vite build first");
     process.exit(1);
   }
 

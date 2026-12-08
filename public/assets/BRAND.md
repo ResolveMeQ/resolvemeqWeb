@@ -1,29 +1,28 @@
 # ResolveMeQ brand assets
 
-Use these SVGs anywhere (web, docs, slides, partners). Prefer SVG; rasterize only when a host requires PNG.
+Prefer SVG. Rasterize only when a host requires PNG.
 
-## Quick pick
+## Mark
+
+**Closed Q** — ring with a closing stroke (verified close) and a mid bar (completed job).
 
 | Need | File |
 |------|------|
-| Favicon / app icon | `logo-app-icon.svg` or `/favicon.svg` |
-| Sidebar collapsed / avatar | `logo-mark.svg` |
-| Header / auth (light bg) | `logo-lockup.svg` |
-| Header / auth (dark bg) | `logo-lockup-on-dark.svg` |
-| Tall placements / splash | `logo-stacked.svg` / `-on-dark` |
-| Text-only | `logo-wordmark*.svg` |
-| Single-color print / watermark | `*-mono-black.svg` / `*-mono-white.svg` |
-
-## Naming
-
-- **mark** — icon only (gear)
-- **lockup** — mark + ResolveMeQ (horizontal)
-- **stacked** — mark above ResolveMeQ
-- **wordmark** — ResolveMeQ text only
-- **on-dark** — tuned for dark backgrounds
-- **mono-black / mono-white** — single-color
+| Favicon / app icon | `/favicon.svg` or `logo-mark.svg` |
+| Header lockup (light) | `logo-lockup.svg` |
+| Header lockup (dark) | `logo-lockup-on-dark.svg` |
+| Social share | `og-image.png`, `twitter-image.png` (1200×630) |
 
 ## Colors
 
-- Brand cyan: `#06B6D4` / `#22D3EE`
-- Ink: `#0F172A` / `#0B1220`
+- Paper: `#F7F6F2`
+- Ink: `#0B1220`
+- Brand teal: `#0B5C48` (on dark: `#3D9B7F`)
+- Accent: `#9A3412`
+- Success / warning / danger: `#1B7A4E` / `#9A6700` / `#B42318`
+
+## Type
+
+- Display: Newsreader (self-hosted)
+- UI: IBM Plex Sans (self-hosted)
+- Mono: IBM Plex Mono (self-hosted)

@@ -1,20 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ResolveMeQ">
-<defs>
-    <clipPath id="split">
-      <rect width="64" height="27"/>
-      <rect y="37" width="64" height="27"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#split)" fill="#2563EB">
-    <rect x="27" y="3" width="10" height="58" rx="2.5"/>
-    <rect x="27" y="3" width="10" height="58" rx="2.5" transform="rotate(45 32 32)"/>
-    <rect x="27" y="3" width="10" height="58" rx="2.5" transform="rotate(90 32 32)"/>
-    <rect x="27" y="3" width="10" height="58" rx="2.5" transform="rotate(135 32 32)"/>
-    <circle cx="32" cy="32" r="18"/>
-  </g>
-  <circle cx="32" cy="32" r="9.5" fill="#0B1220"/>
-  <circle cx="32" cy="32" r="4.5" fill="#60A5FA"/>
-  <rect x="6" y="28.5" width="52" height="2" rx="1" fill="#60A5FA"/>
-  <rect x="6" y="33.5" width="52" height="2" rx="1" fill="#60A5FA"/>
+  <circle cx="30" cy="30" r="18" stroke="#0B5C48" stroke-width="6"/>
+  <path d="M42 42 L54 54" stroke="#0B5C48" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 30h16" stroke="#0B5C48" stroke-width="5" stroke-linecap="round"/>
 </svg>
