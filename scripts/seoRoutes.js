@@ -12,7 +12,7 @@ const MARKETING_PAGES = [
     path: "/",
     title: "ResolveMeQ — Autonomous IT technician for MSPs",
     description:
-      "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the fix, and records it in a ledger.",
+      "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, and records the result in a ledger.",
     h1: "ResolveMeQ",
     priority: "1.0",
   },
