@@ -4,14 +4,14 @@
  */
 window.__RMQ_SEO_INTROS__ = {
   "/":
-    "ResolveMeQ is an autonomous IT technician for managed service providers. It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first. Each client's policy decides how much it can do: off, supervised, or autonomous. Only allowed actions execute. The fix is checked, the user confirms, and the ledger records it.\n\n" +
+    "ResolveMeQ is an autonomous IT technician for managed service providers. It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first. Each client's policy decides how much it can do: off, supervised, or autonomous. Only allowed actions execute. The fix is checked. A reply is a confirmation. Silence after the verification window is counted separately, and the ledger records which one happened.\n\n" +
     "This site explains how a job runs, how the trust layer works, which integrations are live, and how to request a free ticket replay. Autotask, HaloPSA, and NinjaOne are roadmap items and are labeled as coming. There are no fake customer logos or invented savings statistics. Legal pages cover privacy, terms, and cookies.",
 
   "/how-it-works":
-    "How it works walks through a ResolveMeQ job: a request from Slack, Teams, email, web, or API becomes a structured job. Identity is verified against Okta, Google Workspace, or Microsoft 365 before anything runs. The client's policy decides off, supervised, or autonomous. Only allowed actions execute. The fix is checked, the user confirms, and the ledger records it.",
+    "How it works walks through a ResolveMeQ job: a request from Slack, Teams, email, web, or API becomes a structured job. Identity is verified against Okta, Google Workspace, or Microsoft 365 before anything runs. The client's policy decides off, supervised, or autonomous. Only allowed actions execute. The fix is checked. A reply is a confirmation. Silence after the verification window is counted separately.",
 
   "/security":
-    "Security and trust: you decide how much ResolveMeQ can do. Identity is verified first. The dial is off, supervised, or autonomous. Off means nothing runs for that action. The fix is checked, the user confirms, and the ledger records the result. The page does not claim SOC 2, ISO certification, uptime, encryption at rest, or a staffed support SLA.",
+    "Security and trust: you decide how much ResolveMeQ can do. Identity is verified first. The dial is off, supervised, or autonomous. Off means nothing runs for that action. The fix is checked. A reply is a confirmation. Silence after the verification window is counted separately. The page does not claim SOC 2, ISO certification, uptime, encryption at rest, or a staffed support SLA.",
 
   "/integrations":
     "Integrations lists live connectors for Slack, Microsoft Teams, email, Partner API, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Autotask, HaloPSA, and NinjaOne are labeled coming. Use the docs for setup detail.",

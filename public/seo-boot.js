@@ -15,7 +15,7 @@
   var BASE = "ResolveMeQ";
   var DEFAULT_TITLE = "ResolveMeQ — Autonomous IT technician for MSPs";
   var DEFAULT_DESC =
-    "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, confirms the fix, and records it in a ledger.";
+    "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, and records the result in a ledger.";
 
   var BLOG_H1_BY_SLUG = {
     "how-ai-transforms-it-support": "How AI Is Transforming IT Support in 2025",
