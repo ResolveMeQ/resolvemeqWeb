@@ -10,7 +10,7 @@ const BASE = "ResolveMeQ";
 const MARKETING_PAGES = [
   {
     path: "/",
-    title: "ResolveMeQ — Autonomous IT technician for MSPs",
+    title: "ResolveMeQ | Autonomous IT technician for MSPs",
     description:
       "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, and records the result in a ledger.",
     h1: "ResolveMeQ",
@@ -18,81 +18,81 @@ const MARKETING_PAGES = [
   },
   {
     path: "/how-it-works",
-    title: `How it works — ${BASE}`,
+    title: `How it works | ${BASE}`,
     description:
       "How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger.",
     h1: "How ResolveMeQ works",
   },
   {
     path: "/security",
-    title: `Security and trust — ${BASE}`,
+    title: `Security and trust | ${BASE}`,
     description:
       "Identity is verified first. The client's policy decides what can run. The ledger records the result.",
     h1: "Security and trust",
   },
   {
     path: "/integrations",
-    title: `Integrations — ${BASE}`,
+    title: `Integrations | ${BASE}`,
     description:
       "Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly.",
     h1: "Integrations",
   },
   {
     path: "/for-msps",
-    title: `For MSPs — ${BASE}`,
+    title: `For MSPs | ${BASE}`,
     description:
       "Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context.",
     h1: "For MSPs",
   },
   {
     path: "/pricing",
-    title: `Pricing — ${BASE}`,
+    title: `Pricing | ${BASE}`,
     description:
       "ResolveMeQ is pilot-led while we package commercial plans. Request a free ticket replay.",
     h1: "Pricing",
   },
   {
     path: "/pilot",
-    title: `Pilot request — ${BASE}`,
+    title: `Pilot request | ${BASE}`,
     description:
       "Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report.",
     h1: "Pilot request",
   },
   {
     path: "/about",
-    title: `About — ${BASE}`,
+    title: `About | ${BASE}`,
     description:
       "An early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result.",
     h1: "About ResolveMeQ",
   },
   {
     path: "/blog",
-    title: `Blog — ${BASE}`,
+    title: `Blog | ${BASE}`,
     description: "Notes on MSP operations, identity automation, and trust. Reviewed journal posts only.",
     h1: "ResolveMeQ Journal",
   },
   {
     path: "/docs",
-    title: `Documentation — ${BASE}`,
+    title: `Documentation | ${BASE}`,
     description:
       "ResolveMeQ product manual: tickets, workflows, automation, integrations, MSP mode, security audit log, and Partner API.",
     h1: "ResolveMeQ Documentation",
   },
   {
     path: "/privacy",
-    title: `Privacy Policy — ${BASE}`,
+    title: `Privacy Policy | ${BASE}`,
     description: "How ResolveMeQ collects, uses, and protects personal data.",
     h1: "Privacy Policy",
   },
   {
     path: "/terms",
-    title: `Terms of Service — ${BASE}`,
+    title: `Terms of Service | ${BASE}`,
     description: "Terms governing use of ResolveMeQ websites and software.",
     h1: "Terms of Service",
   },
   {
     path: "/cookies",
-    title: `Cookie Policy — ${BASE}`,
+    title: `Cookie Policy | ${BASE}`,
     description: "Cookies and similar technologies used on ResolveMeQ properties.",
     h1: "Cookie Policy",
   },

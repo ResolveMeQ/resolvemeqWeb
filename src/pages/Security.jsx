@@ -33,7 +33,7 @@ export default function Security() {
   return (
     <main>
       <PageSeo
-        title="Security and trust — ResolveMeQ"
+        title="Security and trust | ResolveMeQ"
         description="Identity is verified first. The client's policy decides what can run. The ledger records the result."
         path="/security"
       />

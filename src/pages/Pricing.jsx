@@ -7,7 +7,7 @@ export default function Pricing() {
   return (
     <main>
       <PageSeo
-        title="Pricing — ResolveMeQ"
+        title="Pricing | ResolveMeQ"
         description="ResolveMeQ is pilot-led while we package commercial plans. Request a free ticket replay."
         path="/pricing"
       />

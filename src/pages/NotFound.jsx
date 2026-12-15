@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main>
       <PageSeo
-        title="Page not found — ResolveMeQ"
+        title="Page not found | ResolveMeQ"
         description="The page you requested does not exist on resolvemeq.net."
         path="/404"
         noindex

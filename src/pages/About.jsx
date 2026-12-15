@@ -14,7 +14,7 @@ export default function About() {
   return (
     <main>
       <PageSeo
-        title="About — ResolveMeQ"
+        title="About | ResolveMeQ"
         description="ResolveMeQ is an early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result."
         path="/about"
       />

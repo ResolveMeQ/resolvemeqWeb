@@ -1,6 +1,6 @@
 # ResolveMeQ
 
-> AI-powered IT support automation — deflect tickets, resolve faster, escalate with full context.
+> AI-powered IT support automation: deflect tickets, resolve faster, escalate with full context.
 
 ## Product
 

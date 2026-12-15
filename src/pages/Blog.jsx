@@ -49,7 +49,7 @@ export default function Blog() {
   return (
     <main>
       <PageSeo
-        title="Blog — ResolveMeQ"
+        title="Blog | ResolveMeQ"
         description="Notes on MSP operations, identity automation, and trust. Reviewed journal posts only."
         path="/blog"
       />

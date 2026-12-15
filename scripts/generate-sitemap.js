@@ -1,5 +1,5 @@
 /**
- * Regenerates public/sitemap.xml — offline/fallback only.
+ * Regenerates public/sitemap.xml: offline/fallback only.
  * Production: resolvemeq.net/sitemap.xml is proxied to Django (live DB sitemap).
  * Run via: npm run prebuild
  */

@@ -37,7 +37,7 @@ export default function Integrations() {
   return (
     <main>
       <PageSeo
-        title="Integrations — ResolveMeQ"
+        title="Integrations | ResolveMeQ"
         description="Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly."
         path="/integrations"
       />

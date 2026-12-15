@@ -13,7 +13,7 @@ export default function Docs() {
   return (
     <main>
       <PageSeo
-        title="Documentation — ResolveMeQ"
+        title="Documentation | ResolveMeQ"
         description="ResolveMeQ product manual: tickets, workflows, automation, integrations, MSP mode, security audit log, and Partner API."
         path="/docs"
         socialTitle="Documentation | ResolveMeQ"
