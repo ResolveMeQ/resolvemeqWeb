@@ -59,7 +59,7 @@ const CookiePolicy = () => (
                 <td className="p-3">Persistent</td>
               </tr>
               <tr>
-                <td className="p-3">Google Analytics (GA4) — only if you accept analytics</td>
+                <td className="p-3">Google Analytics (GA4), only if you accept analytics</td>
                 <td className="p-3">Analytics</td>
                 <td className="p-3">As per Google&apos;s policy</td>
               </tr>

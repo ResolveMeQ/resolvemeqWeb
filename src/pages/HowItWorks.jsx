@@ -17,7 +17,7 @@ export default function HowItWorks() {
   return (
     <main>
       <PageSeo
-        title="How it works — ResolveMeQ"
+        title="How it works | ResolveMeQ"
         description="How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger."
         path="/how-it-works"
       />

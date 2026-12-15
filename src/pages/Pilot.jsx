@@ -42,7 +42,7 @@ export default function Pilot() {
   return (
     <main>
       <PageSeo
-        title="Pilot request — ResolveMeQ"
+        title="Pilot request | ResolveMeQ"
         description="Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report."
         path="/pilot"
       />

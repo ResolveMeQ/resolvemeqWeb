@@ -1,5 +1,5 @@
 /**
- * Writes public/rss.xml — offline/fallback only.
+ * Writes public/rss.xml: offline/fallback only.
  * Production: resolvemeq.net/rss.xml is proxied to Django (live DB feed).
  */
 const fs = require("fs");
@@ -44,7 +44,7 @@ async function main() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Resolve Me Quickly — Journal</title>
+    <title>Resolve Me Quickly | Journal</title>
     <link>${SITE}/blog</link>
     <description>Product notes, IT operations, and support automation from ResolveMeQ.</description>
     <language>en-us</language>

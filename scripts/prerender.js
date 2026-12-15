@@ -142,7 +142,7 @@ function writeRoute(routePath, html) {
 
 async function main() {
   if (!fs.existsSync(indexFile)) {
-    console.error("build/index.html missing — run vite build first");
+    console.error("build/index.html missing; run vite build first");
     process.exit(1);
   }
 
@@ -154,14 +154,14 @@ async function main() {
     ...MARKETING_PAGES,
     ...DOC_CHAPTERS.map((ch) => ({
       path: `/docs/${ch.slug}`,
-      title: `${ch.title} — ${BASE} Docs`,
+      title: `${ch.title} | ${BASE} Docs`,
       description: `${ch.title} in the ResolveMeQ product manual. Setup and operations guidance for administrators and partners.`,
       h1: ch.title,
       socialTitle: `${ch.title} | ResolveMeQ Docs`,
     })),
     ...posts.map((post) => ({
       path: `/blog/${post.slug}`,
-      title: `${post.title} — ${BASE} Journal`,
+      title: `${post.title} | ${BASE} Journal`,
       description: post.excerpt || `${post.title}. From the ResolveMeQ journal.`,
       h1: post.title,
       ogType: "article",

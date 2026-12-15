@@ -23,7 +23,7 @@ export default function ForMsps() {
   return (
     <main>
       <PageSeo
-        title="For MSPs — ResolveMeQ"
+        title="For MSPs | ResolveMeQ"
         description="Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context."
         path="/for-msps"
       />

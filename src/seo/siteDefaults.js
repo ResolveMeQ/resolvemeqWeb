@@ -1,7 +1,7 @@
 export const SITE_URL = "https://resolvemeq.net";
 
 export const DEFAULT_TITLE =
-  "ResolveMeQ — Autonomous IT technician for MSPs";
+  "ResolveMeQ | Autonomous IT technician for MSPs";
 
 export const DEFAULT_DESCRIPTION =
   "An autonomous IT technician for managed service providers. It verifies identity, acts within your policy, and records the result in a ledger.";

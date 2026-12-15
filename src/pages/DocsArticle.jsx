@@ -43,7 +43,7 @@ const DocsArticle = () => {
   return (
     <main className="min-h-screen bg-white dark:bg-zinc-950 pt-24 pb-20">
       <PageSeo
-        title={`${chapter.title} — ResolveMeQ Documentation`}
+        title={`${chapter.title} | ResolveMeQ Documentation`}
         description={chapter.description}
         path={`/docs/${chapter.slug}`}
         socialTitle={`${chapter.title} | ResolveMeQ Docs`}
