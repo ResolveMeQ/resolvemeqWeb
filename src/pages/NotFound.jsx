@@ -11,7 +11,7 @@ export default function NotFound() {
         path="/404"
         noindex
       />
-      <Container className="py-24 text-center">
+      <Container className="pt-12 pb-24 text-center">
         <p className="font-mono text-sm text-brand">404</p>
         <h1 className="type-page-title mt-3">This page is not here</h1>
         <p className="type-body mx-auto mt-4 max-w-md">

@@ -74,6 +74,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Unhashed public scripts must revalidate. Hashed /assets/* files stay immutable.
+[[headers]]
+  for = "/seo-boot.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/seo-intros.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 [[headers]]
   for = "/*.css"
   [headers.values]

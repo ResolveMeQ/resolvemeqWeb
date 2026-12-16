@@ -5,7 +5,7 @@ import { StackedBeats } from "../components/home/JobSequence";
 
 const STEPS = [
   "A request arrives from Slack, Teams, email, web or API.",
-  "It becomes a structured job. ConnectWise Manage can stay in sync.",
+  "It becomes a structured job. ConnectWise Manage, Autotask or NinjaOne can stay in sync.",
   "Identity is verified before anything runs, against Okta, Google Workspace or Microsoft 365.",
   "The client's policy decides: off, supervised or autonomous. Supervised waits for a technician.",
   "Only allowed actions execute.",
@@ -21,7 +21,7 @@ export default function HowItWorks() {
         description="How ResolveMeQ runs an MSP identity job: request, verify, policy, action, confirm, and ledger."
         path="/how-it-works"
       />
-      <Container className="py-16 lg:py-20">
+      <Container className="pt-8 pb-16 lg:pt-10 lg:pb-20">
         <p className="type-eyebrow mb-3">How it works</p>
         <h1 className="type-page-title max-w-3xl">One path. The dial changes who approves, not the sequence.</h1>
         <p className="type-lede mt-5 max-w-2xl">

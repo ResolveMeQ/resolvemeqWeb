@@ -18,13 +18,13 @@ export default function About() {
         description="ResolveMeQ is an early company building an autonomous IT technician for MSPs. Identity is verified first, and the ledger records the result."
         path="/about"
       />
-      <Container className="grid items-start gap-14 py-16 lg:grid-cols-12 lg:py-20">
+      <Container className="grid items-start gap-14 pt-8 pb-16 lg:grid-cols-12 lg:pt-10 lg:pb-20">
         <div className="lg:col-span-6">
           <p className="type-eyebrow mb-3">About</p>
           <h1 className="type-page-title">An early company, for MSP desks that need proof.</h1>
           <div className="mt-6 max-w-xl space-y-4 text-[17px] leading-relaxed text-muted">
             <p>
-              ResolveMeQ is an autonomous IT technician for MSPs. It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first. Each client's policy sets the dial.
+              ResolveMeQ is an autonomous IT technician for MSPs. It resets passwords and MFA, unlocks accounts, onboards users, and updates groups or licenses where the directory supports it. Identity is verified first. Each client's policy sets the dial.
             </p>
             <p>
               Routine identity tickets should not consume the best technicians, and automation without a check is another risk. Nyuydine Bill is building it. There are no customers to count yet.

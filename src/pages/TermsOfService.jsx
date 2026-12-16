@@ -3,7 +3,7 @@ import { SITE_URL } from "../seo/siteDefaults";
 import { Link } from "react-router-dom";
 
 const TermsOfService = () => (
-  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16">
+  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-16 sm:pt-10">
     <PageSeo
       title="Terms of Service | Resolve Me Quickly (ResolveMeQ)"
       description="Resolve Me Quickly (ResolveMeQ) Terms of Service. Rules and conditions for using our platform."

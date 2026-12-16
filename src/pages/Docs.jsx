@@ -18,7 +18,7 @@ export default function Docs() {
         path="/docs"
         socialTitle="Documentation | ResolveMeQ"
       />
-      <Container className="max-w-5xl py-16 lg:py-20">
+      <Container className="max-w-5xl pt-8 pb-16 lg:pt-10 lg:pb-20">
         <p className="type-eyebrow mb-3">Documentation</p>
         <h1 className="type-page-title">ResolveMeQ product manual</h1>
         <p className="type-lede mt-5 max-w-3xl">

@@ -87,7 +87,7 @@ const BlogPost = () => {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-24 pb-16">
+      <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-8 sm:pt-10 pb-16">
         <PageSeo title="Loading… | Blog | Resolve Me Quickly (ResolveMeQ)" path={location.pathname} />
         <div className="container mx-auto px-4 sm:px-6 max-w-xl text-center py-20 text-sm text-zinc-500">
           Loading article…
@@ -98,7 +98,7 @@ const BlogPost = () => {
 
   if (!post) {
     return (
-      <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-24 pb-16">
+      <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-8 sm:pt-10 pb-16">
         <PageSeo
           title="Article not found | Resolve Me Quickly (ResolveMeQ)"
           description="That journal link may be outdated or the article was moved."
@@ -189,7 +189,7 @@ const BlogPost = () => {
   );
 
   return (
-    <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-24 pb-20">
+    <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 pt-8 sm:pt-10 pb-20">
       <PageSeo
         title={pageTitle}
         socialTitle={post.title}

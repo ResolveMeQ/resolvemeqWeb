@@ -46,7 +46,7 @@ export default function Pilot() {
         description="Request a free ResolveMeQ ticket replay for your MSP. No production changes. Clear report."
         path="/pilot"
       />
-      <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
+      <Container className="grid gap-12 pt-8 pb-16 lg:grid-cols-12 lg:pt-10 lg:pb-20">
         <div className="lg:col-span-5">
           <p className="type-eyebrow mb-3">Pilot</p>
           <h1 className="type-page-title">Run a free replay on your tickets.</h1>

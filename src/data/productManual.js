@@ -80,7 +80,7 @@ If you belong to multiple workspaces, use the workspace switcher in the header. 
 
 ## Connect Slack or Microsoft Teams
 
-1. **Settings → Integrations**
+1. Open **Connect**
 2. Choose **Slack** or **Microsoft Teams**
 3. Follow the OAuth link flow to authorize the bot
 4. Send a test notification from settings to confirm delivery
@@ -322,9 +322,9 @@ Partners often combine webhooks with the Partner API for bidirectional sync.
     category: "automate",
     title: "Integrations",
     description:
-      "Slack, Microsoft Teams, Okta, Google Workspace, Microsoft 365, Jira Cloud, and webhooks.",
-    readMinutes: 8,
-    body: `ResolveMeQ connects to the tools your employees and IT team already use. Connecting OAuth integrations requires **Integrations** permission (owner or delegated admin).
+      "Slack, Teams, directories, ConnectWise Manage, Autotask, NinjaOne, Jira, and webhooks.",
+    readMinutes: 9,
+    body: `ResolveMeQ connects to the tools your employees and IT team already use. Connecting integrations requires **Integrations** permission (owner or delegated admin). In the app, open **Connect**.
 
 ## Notification bus
 
@@ -332,30 +332,37 @@ All channels (Slack, Teams, email, in-app) route through a single notification l
 
 ## Slack
 
-- OAuth connect in **Settings → Integrations**
+- OAuth connect in **Connect**
 - Ticket notifications and workflow step alerts
-- Optional ticket creation from Slack (per your deployment config)
+- Ticket creation from Slack with \`/resolvemeq\`
 
 ## Microsoft Teams
 
-- Same pattern as Slack, connect bot, test notify path
+- Same pattern as Slack: connect the bot, then link the workspace
 - Escalation and workflow DMs to assignees
 
-## Okta (read)
+## Directory connectors
 
-Used for workflow **auto_check** steps, verify account existence, group membership, or app assignment before marking a step complete.
+Directories are used for workflow **auto_check** steps and for supervised or autonomous actions. What may run is set under **Automation → Autonomy**. Identity is verified first.
 
-## Google Workspace (read)
+### Okta
 
-Verify user accounts, group membership, and related directory state for onboarding/offboarding checkpoints.
+Checks plus writes: password reset, unlock, MFA factor reset, onboard/offboard, and group add/remove. License SKUs are not supported.
 
-## Microsoft 365 (read)
+### Google Workspace
 
-Same read-only directory checks for Entra ID / M365 environments.
+Checks plus writes: password reset, unsuspend, 2-Step Verification off, onboard/offboard, groups, and license assign/revoke.
 
-## Jira Cloud (escalate sync)
+### Microsoft 365
 
-When tickets escalate, sync issue links or status to Jira so engineering sees structured context without duplicate data entry.
+Checks plus writes: password reset, re-enable a disabled account, onboard/offboard, groups, and license assign/revoke. MFA reset revokes sign-in sessions. It does not remove MFA methods.
+
+## PSA and ticketing
+
+- **ConnectWise Manage**, **Autotask**, and **NinjaOne**: two-way ticket, note, and status sync for MSP client workspaces
+- **NinjaOne CONDITION** webhooks can open ResolveMeQ tickets from RMM alerts
+- **Jira Cloud**: create an issue when a ticket escalates and transition it when resolved
+- **HaloPSA** is not supported yet
 
 ## Outbound webhooks
 
@@ -471,7 +478,7 @@ The owner opens **Teams**, selects a member, and clicks **Permissions**. Each sc
 |------------|--------|
 | **Playbooks & automation rules** | Create/edit workflow templates and automation rules |
 | **Members & ops roles** | Invite and remove members; set ops roles |
-| **Integrations** | Connect Slack, Teams, Okta, Google, Microsoft 365, Jira |
+| **Integrations** | Connect Slack, Teams, Okta, Google, Microsoft 365, ConnectWise Manage, Autotask, NinjaOne, Jira |
 | **Outbound webhooks** | Create and manage webhook endpoints |
 | **Partner API keys** | Create and revoke partner API keys |
 | **Compliance audit log** | View and export the audit log in Settings → Security |

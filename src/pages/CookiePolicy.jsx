@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { openCookieConsentUi } from "../consent/cookieConsentStorage";
 
 const CookiePolicy = () => (
-  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16">
+  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-16 sm:pt-10">
     <PageSeo
       title="Cookie Policy | Resolve Me Quickly (ResolveMeQ)"
       description="Resolve Me Quickly (ResolveMeQ) Cookie Policy. How we use cookies and similar technologies."

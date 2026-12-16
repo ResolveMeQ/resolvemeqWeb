@@ -1,6 +1,6 @@
 # ResolveMeQ
 
-> AI-powered IT support automation: deflect tickets, resolve faster, escalate with full context.
+> Autonomous IT technician for MSPs. Identity is verified first. Policy decides what can run. The ledger records the result.
 
 ## Product
 
