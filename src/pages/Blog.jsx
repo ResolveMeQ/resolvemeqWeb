@@ -53,7 +53,7 @@ export default function Blog() {
         description="Notes on MSP operations, identity automation, and trust. Reviewed journal posts only."
         path="/blog"
       />
-      <Container className="max-w-3xl py-16 lg:py-20">
+      <Container className="max-w-3xl pt-8 pb-16 lg:pt-10 lg:pb-20">
         <p className="type-eyebrow mb-3">Journal</p>
         <h1 className="type-page-title">Field notes for MSP operators</h1>
         <p className="type-lede mt-5">

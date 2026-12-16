@@ -16,19 +16,19 @@ const GROUPS = [
   {
     title: "Identity directories",
     items: [
-      { name: "Okta", status: "live", note: "Verify and act" },
-      { name: "Google Workspace", status: "live", note: "Verify and act" },
-      { name: "Microsoft 365", status: "live", note: "Verify and act" },
+      { name: "Okta", status: "live", note: "Verify, reset, unlock, groups. No license SKUs." },
+      { name: "Google Workspace", status: "live", note: "Verify, reset, unsuspend, groups, licenses" },
+      { name: "Microsoft 365", status: "live", note: "Verify, reset, re-enable, groups, licenses. MFA is session revoke." },
     ],
   },
   {
     title: "PSA and ticketing",
     items: [
-      { name: "ConnectWise Manage", status: "live", note: "Sync" },
+      { name: "ConnectWise Manage", status: "live", note: "Ticket sync" },
       { name: "Jira", status: "live", note: "Escalate sync" },
-      { name: "Autotask", status: "coming", note: "Roadmap" },
+      { name: "Autotask", status: "live", note: "Ticket sync" },
+      { name: "NinjaOne", status: "live", note: "Ticket sync and RMM alerts" },
       { name: "HaloPSA", status: "coming", note: "Roadmap" },
-      { name: "NinjaOne", status: "coming", note: "Roadmap" },
     ],
   },
 ];
@@ -38,10 +38,10 @@ export default function Integrations() {
     <main>
       <PageSeo
         title="Integrations | ResolveMeQ"
-        description="Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly."
+        description="Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, Autotask, NinjaOne, and Jira. HaloPSA is labeled coming."
         path="/integrations"
       />
-      <Container className="py-16 lg:py-20">
+      <Container className="pt-8 pb-16 lg:pt-10 lg:pb-20">
         <p className="type-eyebrow mb-3">Integrations</p>
         <h1 className="type-page-title max-w-3xl">
           Connect the channels and directories you already run

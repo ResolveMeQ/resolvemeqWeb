@@ -10,8 +10,8 @@ const POINTS = [
     text: "Work across client workspaces from one MSP desk. Each client's policy decides what can run.",
   },
   {
-    title: "ConnectWise Manage sync",
-    text: "Sync with the PSA your technicians already use. Autotask, HaloPSA and NinjaOne are labelled coming.",
+    title: "PSA and RMM sync",
+    text: "Sync with ConnectWise Manage, Autotask or NinjaOne. NinjaOne CONDITION alerts can open ResolveMeQ tickets. HaloPSA is labelled coming.",
   },
   {
     title: "Escalation with context",
@@ -24,10 +24,10 @@ export default function ForMsps() {
     <main>
       <PageSeo
         title="For MSPs | ResolveMeQ"
-        description="Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context."
+        description="Multi-client workspaces for MSP desks, with PSA sync and escalation that carries context."
         path="/for-msps"
       />
-      <Container className="py-16 lg:py-20">
+      <Container className="pt-8 pb-16 lg:pt-10 lg:pb-20">
         <p className="type-eyebrow mb-3">For MSPs</p>
         <h1 className="type-page-title max-w-3xl">Multi-client workspaces for MSP desks.</h1>
         <p className="type-lede mt-5 max-w-2xl">

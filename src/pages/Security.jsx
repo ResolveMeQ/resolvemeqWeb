@@ -38,7 +38,7 @@ export default function Security() {
         path="/security"
       />
       <section className="border-b border-line">
-        <Container className="py-16 lg:py-20">
+        <Container className="pt-8 pb-16 lg:pt-10 lg:pb-20">
           <p className="type-eyebrow mb-3">Security and trust</p>
           <h1 className="type-page-title max-w-3xl">You decide how much it can do.</h1>
           <p className="type-lede mt-5 max-w-2xl">

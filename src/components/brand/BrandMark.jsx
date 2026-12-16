@@ -58,12 +58,9 @@ export function BrandMark({ name, className = "h-5 w-5", mono = false }) {
 }
 
 export function BrandTitle({ name, className = "" }) {
-  if (name === "NinjaOne") {
-    return <img src="/integrations/ninjaone.svg" alt="NinjaOne" className="h-5 w-auto max-w-full" />;
-  }
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <BrandMark name={name} className="h-5 w-5 shrink-0" />
+      <BrandMark name={name} className={name === "NinjaOne" ? "h-5 w-auto max-w-[4.5rem] shrink-0" : "h-5 w-5 shrink-0"} />
       <span>{name}</span>
     </span>
   );

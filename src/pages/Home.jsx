@@ -21,9 +21,9 @@ const INTEGRATIONS = [
   { name: "Microsoft 365", live: true },
   { name: "ConnectWise Manage", live: true },
   { name: "Jira", live: true },
-  { name: "Autotask", live: false },
+  { name: "Autotask", live: true },
+  { name: "NinjaOne", live: true },
   { name: "HaloPSA", live: false },
-  { name: "NinjaOne", live: false },
 ];
 
 const FAQ = [
@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: "What still needs human approval?",
-    a: "That depends on the dial you set per client and action type. MFA resets, unlocks and onboarding steps can move from supervised to autonomous when you choose.",
+    a: "That depends on the dial you set per client and action type. Password resets, MFA, unlocks, onboarding, groups and licenses can move from supervised to autonomous when you choose.",
   },
   {
     q: "Where does data live?",
@@ -52,11 +52,11 @@ export default function Home() {
 
       {/* 1. Hero */}
       <section className="overflow-hidden border-b border-line">
-        <Container className="grid gap-10 pb-0 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-8 lg:pb-20 lg:pt-16">
+        <Container className="grid gap-10 pb-0 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-8 lg:pb-20 lg:pt-12">
           <div>
             <h1 className="type-display max-w-[9.5em]">An autonomous IT technician for MSPs.</h1>
             <p className="type-lede mt-6 max-w-[28em]">
-              It resets passwords and MFA, unlocks accounts, and onboards users. Identity is verified first.
+              It resets passwords and MFA, unlocks accounts, onboards users, and updates groups or licenses where the directory supports it. Identity is verified first.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button to="/pilot" onClick={() => trackEvent("cta_pilot", { placement: "hero" })}>
@@ -140,7 +140,7 @@ export default function Home() {
             <h2 className="type-section lg:col-span-6">Multi-client workspaces for MSP desks.</h2>
             <div className="lg:col-span-5 lg:col-start-8">
               <p className="type-lede">
-                Work across client workspaces with ConnectWise Manage sync and escalation that carries context when
+                Work across client workspaces with PSA sync for ConnectWise Manage, Autotask and NinjaOne, and escalation that carries context when
                 policy stops the agent.
               </p>
               <Link to="/for-msps" className="link-arrow mt-6">

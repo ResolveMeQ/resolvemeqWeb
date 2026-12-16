@@ -11,7 +11,7 @@ export default function Pricing() {
         description="ResolveMeQ is pilot-led while we package commercial plans. Request a free ticket replay."
         path="/pricing"
       />
-      <Container className="grid items-start gap-14 py-16 lg:grid-cols-12 lg:py-20">
+      <Container className="grid items-start gap-14 pt-8 pb-16 lg:grid-cols-12 lg:pt-10 lg:pb-20">
         <div className="lg:col-span-6">
           <p className="type-eyebrow mb-3">Pricing</p>
           <h1 className="type-page-title">Pilot-led for now. No invented price cards.</h1>

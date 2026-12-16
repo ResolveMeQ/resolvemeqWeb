@@ -34,14 +34,14 @@ const MARKETING_PAGES = [
     path: "/integrations",
     title: `Integrations | ${BASE}`,
     description:
-      "Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, and Jira. Roadmap items labeled clearly.",
+      "Slack, Teams, Okta, Google Workspace, Microsoft 365, ConnectWise Manage, Autotask, NinjaOne, and Jira. HaloPSA is labeled coming.",
     h1: "Integrations",
   },
   {
     path: "/for-msps",
     title: `For MSPs | ${BASE}`,
     description:
-      "Multi-client workspaces for MSP desks, with ConnectWise Manage sync and escalation that carries context.",
+      "Multi-client workspaces for MSP desks, with PSA sync and escalation that carries context.",
     h1: "For MSPs",
   },
   {

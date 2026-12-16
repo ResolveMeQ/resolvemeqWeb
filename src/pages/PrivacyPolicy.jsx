@@ -3,7 +3,7 @@ import { SITE_URL } from "../seo/siteDefaults";
 import { Link } from "react-router-dom";
 
 const PrivacyPolicy = () => (
-  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16">
+  <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-16 sm:pt-10">
     <PageSeo
       title="Privacy Policy | Resolve Me Quickly (ResolveMeQ)"
       description="Resolve Me Quickly (ResolveMeQ) Privacy Policy. How we collect, use, and protect your data."
