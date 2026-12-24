@@ -1,0 +1,9 @@
+# Cloudflare Workers Static Assets redirects (replaces the [[redirects]] in netlify.toml).
+# The SPA fallback is handled by not_found_handling in wrangler.jsonc, and
+# /sitemap.xml and /rss.xml are proxied by cloudflare/worker.js.
+/features    /how-it-works  301
+/workflow    /how-it-works  301
+/solutions   /for-msps      301
+/faq         /#faq          301
+/contact     /pilot         301
+/newsletter  /#newsletter   301
