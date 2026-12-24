@@ -24,22 +24,21 @@ Cloudflare dashboard → **Workers & Pages → Create → Import a repository** 
 - Build variables: `NODE_VERSION=22`. Optional: `REACT_APP_GOOGLE_SITE_VERIFICATION`
   (copy from Netlify if set there). `REACT_APP_API_ORIGIN` defaults to the live API.
 
-The first deploy is served at `resolvemeq-web.<account>.workers.dev`. Check it there:
-pages, `/features` (301), `/sitemap.xml`, and the response headers.
-
 From the command line instead: `npx wrangler login`, then `npm run deploy:cloudflare`.
 
-## 2. Cutover
+## 2. Domains
 
-1. In **DNS**, note the current `resolvemeq.net` and `www` records (for rollback), then delete them.
-2. In the Worker → **Settings → Domains & Routes → Add → Custom domain**, add
-   `resolvemeq.net` and `www.resolvemeq.net`. Cloudflare creates the DNS records and certificate.
-3. Keep `www` redirecting to the apex as Netlify does today: **Rules → Redirect Rules →
-   Create from template "Redirect from WWW to root"** (301, preserve path and query).
-4. Check `https://resolvemeq.net`, `https://www.resolvemeq.net` (should 301), `/sitemap.xml` and `/rss.xml`.
+`wrangler.jsonc` attaches `resolvemeq.net` to this Worker, and `wrangler.www.jsonc`
+deploys `resolvemeq-www-redirect`, which 301s `www.resolvemeq.net` to the apex with path
+and query kept. Deploying creates the DNS records and certificates, replacing Netlify's.
 
-Rollback: remove the custom domains and recreate the DNS records noted in step 1.
+- Site: `npm run deploy:cloudflare`
+- www redirect (only when it changes): `npx wrangler deploy -c wrangler.www.jsonc`
+
+Rollback to Netlify: in the Workers dashboard remove the custom domains, then in DNS create
+`resolvemeq.net` and `www` as CNAME `resolvemeq.netlify.app` (proxied).
 
 ## 3. After a week on Cloudflare
 
 Remove `netlify.toml` and disconnect the Netlify site.
+
